@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Même dans les ténèbres, mon cœur te choisit</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #09070a;
+  color: #eadde0;
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #49202c 0%, transparent 48%),
+    linear-gradient(to bottom, #100c15, #211018 65%, #09070a);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #ead8d1;
+  opacity: 0.75;
+  top: 12%;
+  left: calc(50% - 90px);
+  box-shadow: 0 0 70px #c8a0a0;
+}
+
+.hero::after {
+  content: "♜";
+  position: absolute;
+  bottom: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 300px;
+  color: #080609;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.rose {
+  color: #b64b62;
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 5vw, 48px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f0dce0;
+  text-shadow: 0 0 20px #a34d60;
+}
+
+.subtitle {
+  font-size: 23px;
+  font-style: italic;
+  color: #d5aeb8;
+  margin-top: 24px;
+  line-height: 1.6;
+}
+
+.intro {
+  font-size: 19px;
+  color: #c8b8bd;
+  margin-top: 15px;
+}
+
+button {
+  margin-top: 45px;
+  padding: 17px 35px;
+  background: transparent;
+  color: #f1dce1;
+  border: 1px solid #a24d63;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  background: #642b3d;
+  box-shadow: 0 0 30px #8c354f;
+  transform: translateY(-3px);
+}
+
+.messages {
+  display: none;
+  min-height: 100vh;
+  padding: 90px 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #351923, transparent 65%),
+    #09070a;
+}
+
+.messages h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: #e8c4ce;
+}
+
+.messages .description {
+  margin: 20px auto 40px;
+  font-size: 20px;
+  color: #c8aeb5;
+}
+
+.message-list {
+  max-width: 650px;
+  margin: auto;
+}
+
+.message {
+  background: #1a1016;
+  border: 1px solid #653347;
+  padding: 25px;
+  margin: 18px 0;
+  text-align: left;
+}
+
+.message h3 {
+  color: #e6c2cb;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.message p {
+  color: #ad929a;
+  margin: 8px 0 15px;
+  font-size: 17px;
+}
+
+audio {
+  width: 100%;
+}
+
+.empty {
+  border: 1px solid #553040;
+  padding: 35px 20px;
+  color: #c9aab4;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.back {
+  margin-top: 35px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #826b74;
+  font-size: 16px;
+  background: #09070a;
+}
+
+@media (max-width: 500px) {
+  .subtitle { font-size: 20px; }
+  button { padding: 15px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="home">
+  <div class="content">
+
+    <div class="rose">🥀</div>
+
+    <h1>
+      Même dans les ténèbres,<br>
+      mon cœur te choisit.
+    </h1>
+
+    <p class="subtitle">
+      Parce que même lorsque le monde s'éteint,<br>
+      tu restes ma plus belle lumière.
+    </p>
+
+    <p class="intro">
+      Quelques mots, quelques souvenirs,<br>
+      et tout l'amour que je porte pour toi.
+    </p>
+
+    <button onclick="showMessages()">
+      ♥ &nbsp; DÉCOUVRIR MES MESSAGES &nbsp; ♥
+    </button>
+
+  </div>
+</section>
+
+<section class="messages" id="messages">
+
+  <div class="rose">🥀</div>
+
+  <h2>Mes mots pour toi</h2>
+
+  <p class="description">
+    Chaque message est un petit morceau de mon cœur.
+  </p>
+
+  <div class="message-list" id="messageList"></div>
+
+  <button class="back" onclick="goHome()">
+    RETOUR À L'ACCUEIL
+  </button>
+
+</section>
+
+<footer>
+  Fait avec amour, rien que pour toi. ♥
+</footer>
+
+<script>
+
+// Tes messages audio seront ajoutés ici plus tard.
+const messages = [];
+
+function showMessages() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("messages").style.display = "block";
+  window.scrollTo(0, 0);
+  displayMessages();
+}
+
+function goHome() {
+  document.getElementById("messages").style.display = "none";
+  document.getElementById("home").style.display = "flex";
+  window.scrollTo(0, 0);
+}
+
+function displayMessages() {
+  const list = document.getElementById("messageList");
+  list.innerHTML = "";
+
+  if (messages.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        Nos premiers souvenirs audio<br>
+        seront bientôt réunis ici... ❤️
+      </div>
+    `;
+    return;
+  }
+
+  messages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "message";
+
+    const title = document.createElement("h3");
+    title.textContent = message.title;
+
+    const date = document.createElement("p");
+    date.textContent = message.date;
+
+    const description = document.createElement("p");
+    description.textContent = message.description || "";
+
+    const player = document.createElement("audio");
+    player.controls = true;
+    player.preload = "none";
+    player.src = message.audio;
+
+    item.append(title, date, description, player);
+    list.appendChild(item);
+  });
+}
+
+</script>
+
+</body>
+</html>
