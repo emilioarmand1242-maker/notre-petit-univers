@@ -9,15 +9,11 @@
 
 <title>Même dans les ténèbres, mon cœur te choisit</title>
 
-<!-- POLICES D'ÉCRITURE -->
-
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
 
-/* =========================
-   PARAMÈTRES GÉNÉRAUX
-========================= */
+/* PARAMÈTRES GÉNÉRAUX */
 
 * {
   margin: 0;
@@ -39,9 +35,7 @@ body {
   overflow-x: hidden;
 }
 
-/* =========================
-   PAGE D'ACCUEIL
-========================= */
+/* PAGE D'ACCUEIL */
 
 .hero {
   min-height: 100vh;
@@ -49,62 +43,40 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-
   padding: 80px 35px 190px;
-
-  background:
-    radial-gradient(
-      ellipse at 75% 20%,
-      #583443,
-      transparent 35%
-    ),
-    linear-gradient(
-      145deg,
-      #08070c,
-      #21111c,
-      #090609
-    );
+  background: linear-gradient(145deg, #08070c, #21111c, #090609);
 }
 
-/* =========================
-   CHÂTEAU VICTORIEN
-========================= */
+/* CHÂTEAU */
 
 .castle-background {
   position: absolute;
   inset: 0;
-
   background-image: url("chateau.jpg");
   background-size: cover;
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
-
   z-index: -2;
 }
 
 .dark-overlay {
   position: absolute;
   inset: 0;
-
   background: linear-gradient(
     to bottom,
-    rgba(5, 3, 8, 0.15),
-    rgba(5, 3, 8, 0.45) 45%,
-    rgba(5, 3, 8, 0.85)
+    rgba(5,3,8,.15),
+    rgba(5,3,8,.45) 45%,
+    rgba(5,3,8,.85)
   );
-
   pointer-events: none;
   z-index: -1;
 }
 
-/* =========================
-   DÉCOR DE SECOURS
-========================= */
+/* DÉCOR DE SECOURS */
 
 .fallback-scenery {
   position: absolute;
@@ -120,17 +92,13 @@ body {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-
   background: radial-gradient(
     circle at 35% 35%,
     #fff5e8,
     #d8bfc0 65%,
     #927d89
   );
-
-  box-shadow:
-    0 0 45px #d9aebc,
-    0 0 110px #8e526c;
+  box-shadow: 0 0 45px #d9aebc, 0 0 110px #8e526c;
 }
 
 .castle {
@@ -140,26 +108,17 @@ body {
   width: 55%;
   height: 65%;
   background: #08060b;
-
   clip-path: polygon(
-    0 100%, 0 45%,
-    10% 45%, 10% 25%,
-    15% 10%, 20% 25%,
-    20% 45%, 30% 45%,
-    30% 20%, 36% 0,
-    42% 20%, 42% 45%,
-    55% 45%, 55% 30%,
-    65% 30%, 65% 45%,
-    75% 45%, 75% 20%,
-    82% 0, 89% 20%,
-    89% 45%, 100% 45%,
-    100% 100%
+    0 100%, 0 45%, 10% 45%, 10% 25%,
+    15% 10%, 20% 25%, 20% 45%, 30% 45%,
+    30% 20%, 36% 0, 42% 20%, 42% 45%,
+    55% 45%, 55% 30%, 65% 30%, 65% 45%,
+    75% 45%, 75% 20%, 82% 0, 89% 20%,
+    89% 45%, 100% 45%, 100% 100%
   );
 }
 
-/* =========================
-   BRUME ANIMÉE
-========================= */
+/* BRUME ANIMÉE */
 
 .fog-container {
   position: absolute;
@@ -179,17 +138,17 @@ body {
   background:
     radial-gradient(
       ellipse at 20% 50%,
-      rgba(190, 170, 190, 0.20),
+      rgba(190,170,190,.20),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 55% 50%,
-      rgba(180, 160, 180, 0.22),
+      rgba(180,160,180,.22),
       transparent 40%
     ),
     radial-gradient(
       ellipse at 85% 50%,
-      rgba(190, 170, 190, 0.18),
+      rgba(190,170,190,.18),
       transparent 40%
     );
 
@@ -202,39 +161,33 @@ body {
 
 .fog-two {
   bottom: 15px;
-  opacity: 0.6;
+  opacity: .6;
   animation: fogMove 50s ease-in-out infinite alternate-reverse;
 }
 
 .fog-three {
   bottom: 100px;
-  opacity: 0.3;
+  opacity: .3;
   animation: fogMove 65s ease-in-out infinite alternate;
 }
 
 @keyframes fogMove {
-
   from {
     transform: translateX(-15%) scale(1);
   }
-
   to {
     transform: translateX(15%) scale(1.2);
   }
 }
 
-/* =========================
-   CADRE VICTORIEN
-========================= */
+/* CADRE VICTORIEN */
 
 .victorian-frame {
   position: absolute;
   inset: 20px;
-
-  border: 1px solid rgba(185, 154, 114, 0.45);
-  outline: 1px solid rgba(185, 154, 114, 0.18);
+  border: 1px solid rgba(185,154,114,.45);
+  outline: 1px solid rgba(185,154,114,.18);
   outline-offset: 6px;
-
   pointer-events: none;
   z-index: 5;
 }
@@ -275,25 +228,20 @@ body {
   transform: scale(-1);
 }
 
-/* =========================
-   CONTENU ROMANTIQUE
-========================= */
+/* CONTENU ROMANTIQUE */
 
 .content {
   position: relative;
   z-index: 4;
   max-width: 850px;
-
   animation: reveal 2.5s ease forwards;
 }
 
 @keyframes reveal {
-
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -305,7 +253,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: 15px;
-
   margin: 25px auto;
   color: var(--gold);
   font-size: 30px;
@@ -319,19 +266,11 @@ body {
 }
 
 .ornament::before {
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--gold)
-  );
+  background: linear-gradient(to right, transparent, var(--gold));
 }
 
 .ornament::after {
-  background: linear-gradient(
-    to left,
-    transparent,
-    var(--gold)
-  );
+  background: linear-gradient(to left, transparent, var(--gold));
 }
 
 .heart-symbol {
@@ -340,9 +279,7 @@ body {
   font-size: 35px;
 }
 
-/* =========================
-   TITRE GOTHIQUE
-========================= */
+/* ÉCRITURE GOTHIQUE */
 
 h1 {
   font-family: 'Pirata One', Georgia, serif;
@@ -350,103 +287,79 @@ h1 {
   font-weight: 400;
   letter-spacing: 2px;
   line-height: 1.3;
-
   color: #f3e5e8;
-
-  text-shadow:
-    0 3px 15px #000,
-    0 0 30px #a44765;
+  text-shadow: 0 3px 15px #000, 0 0 30px #a44765;
 }
 
 h1 span {
   color: var(--rose);
 }
 
-/* =========================
-   TEXTES SECONDAIRES
-========================= */
-
 .subtitle {
-  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 25px;
   font-style: italic;
   line-height: 1.6;
   color: #e0bac7;
   margin: 25px 0;
-
   text-shadow: 0 2px 10px #000;
 }
 
 .intro {
-  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 21px;
   color: #d8c3ca;
   line-height: 1.6;
-
   text-shadow: 0 2px 10px #000;
 }
 
-/* =========================
-   BOUTON GOTHIQUE VICTORIEN
-========================= */
+/* BOUTONS */
 
 .cta {
   position: relative;
   display: inline-block;
-
   margin-top: 45px;
   padding: 20px 40px;
-
   border: 1px solid var(--gold);
   outline: 1px solid #a6537066;
   outline-offset: 5px;
-
   background: linear-gradient(
     135deg,
     #501b2e,
     #190a13,
     #501b2e
   );
-
   color: #f8dce5;
-
   font-family: 'Pirata One', Georgia, serif;
   font-size: 20px;
   letter-spacing: 1px;
-
   cursor: pointer;
-  transition: 0.4s;
-
+  transition: .4s;
   box-shadow:
     0 0 25px #70283d66,
     inset 0 0 15px #a6537033;
 }
 
-.cta::before {
+.cta::before,
+.cta::after {
   content: "❦";
   position: absolute;
-  left: 8px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--gold);
 }
 
+.cta::before {
+  left: 8px;
+}
+
 .cta::after {
-  content: "❦";
-  position: absolute;
   right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--gold);
 }
 
 .cta:hover {
   background: #702b43;
-
   box-shadow:
     0 0 40px #a44765,
     inset 0 0 15px #d99aab44;
-
   transform: translateY(-3px);
 }
 
@@ -454,9 +367,7 @@ h1 span {
   outline: 2px solid #f3d4a7;
 }
 
-/* =========================
-   PLUIE DE PÉTALES
-========================= */
+/* PLUIE DE PÉTALES */
 
 .petals-container {
   position: absolute;
@@ -469,48 +380,32 @@ h1 span {
 .petal {
   position: absolute;
   top: -40px;
-
   width: 14px;
   height: 20px;
-
   border-radius: 70% 30% 65% 35%;
-
   background: radial-gradient(
     ellipse at 30% 25%,
     #cf4664,
     #8a1636 50%,
     #390818
   );
-
   box-shadow: 0 0 8px #7b163c55;
-
   animation: petalFall linear infinite;
 }
 
 @keyframes petalFall {
-
   0% {
-    transform:
-      translate3d(0, -40px, 0)
-      rotate(0deg);
+    transform: translate3d(0,-40px,0) rotate(0deg);
   }
-
   50% {
-    transform:
-      translate3d(70px, 50vh, 0)
-      rotate(180deg);
+    transform: translate3d(70px,50vh,0) rotate(180deg);
   }
-
   100% {
-    transform:
-      translate3d(-50px, 120vh, 0)
-      rotate(360deg);
+    transform: translate3d(-50px,120vh,0) rotate(360deg);
   }
 }
 
-/* =========================
-   CHAMP DE ROSES
-========================= */
+/* CHAMP DE ROSES */
 
 .rose-field {
   position: absolute;
@@ -518,17 +413,14 @@ h1 span {
   left: 0;
   width: 100%;
   height: 170px;
-
   pointer-events: none;
   overflow: hidden;
   z-index: 2;
-
   background: radial-gradient(
     ellipse at bottom,
     #650d2944,
     transparent 75%
   );
-
   mask-image: linear-gradient(
     to bottom,
     black 80%,
@@ -539,37 +431,28 @@ h1 span {
 .field-rose {
   position: absolute;
   display: block;
-
   transform-origin: bottom center;
-
   filter: drop-shadow(0 0 8px #650d29);
-
-  animation:
-    roseSway 5s ease-in-out infinite alternate;
+  animation: roseSway 5s ease-in-out infinite alternate;
 }
 
 @keyframes roseSway {
-
   from {
     transform: rotate(-7deg);
   }
-
   to {
     transform: rotate(7deg);
   }
 }
 
-/* =========================
-   PAGE DES MESSAGES
-========================= */
+/* PAGE DES MESSAGES */
 
 .messages {
   display: none;
+  position: relative;
   min-height: 100vh;
-
-  padding: 85px 20px;
+  padding: 85px 25px;
   text-align: center;
-
   background: radial-gradient(
     ellipse at top,
     #3b1727,
@@ -583,48 +466,117 @@ h1 span {
   font-size: 45px;
   letter-spacing: 2px;
   color: #e7b4c4;
-
   text-shadow: 0 0 20px #a44765;
 }
 
 .description {
-  font-size: 21px;
+  font-size: 23px;
   font-style: italic;
-  margin: 20px 0 45px;
+  margin: 20px 0 30px;
   color: #c9a6b2;
 }
 
+.message-count {
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
 .message-list {
-  max-width: 650px;
+  max-width: 700px;
   margin: auto;
 }
 
+/* CARTES DES MESSAGES AUDIO */
+
 .message {
-  padding: 25px;
-  margin: 20px 0;
-  border: 1px solid #71354c;
-  background: #170e15;
+  position: relative;
+  padding: 30px;
+  margin: 30px 0;
+  border: 1px solid #9c7656;
+  outline: 1px solid #71354c;
+  outline-offset: 5px;
+
+  background: linear-gradient(
+    145deg,
+    #29121e,
+    #170e15,
+    #211019
+  );
+
   text-align: left;
+  box-shadow: 0 0 30px #641c3533;
+  animation: reveal 1s ease forwards;
+  transition: box-shadow .4s;
+}
+
+.message:hover {
+  box-shadow: 0 0 30px #a4476544;
+}
+
+.message-decoration {
+  text-align: center;
+  color: var(--gold);
+  font-size: 24px;
+  margin-bottom: 15px;
 }
 
 .message h3 {
   font-family: 'Pirata One', Georgia, serif;
   font-weight: 400;
-  font-size: 30px;
+  font-size: 32px;
   color: #e7b4c4;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.message-date {
+  display: block;
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 18px;
 }
 
 .message p {
-  font-size: 18px;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.5;
   color: #c9a6b2;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-audio {
-  width: 100%;
-  margin-top: 10px;
+/* LECTEUR AUDIO GOOGLE DRIVE */
+
+.audio-container {
+  overflow: hidden;
+  background: #10090f;
+  border: 1px solid #71354c;
 }
+
+.audio-container iframe {
+  display: block;
+  width: 100%;
+  height: 140px;
+  border: none;
+}
+
+.audio-link {
+  display: inline-block;
+  color: var(--rose);
+  font-size: 17px;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+
+.audio-link:hover {
+  color: white;
+}
+
+/* CHARGEMENT ET ERREURS */
 
 .empty {
   padding: 40px 20px;
@@ -635,9 +587,24 @@ audio {
   color: #d7b6c2;
 }
 
-/* =========================
-   PIED DE PAGE
-========================= */
+.loading-heart {
+  display: block;
+  font-size: 35px;
+  color: #b94c69;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* PIED DE PAGE */
 
 footer {
   text-align: center;
@@ -647,9 +614,7 @@ footer {
   font-size: 17px;
 }
 
-/* =========================
-   VERSION MOBILE
-========================= */
+/* VERSION MOBILE */
 
 @media (max-width: 600px) {
 
@@ -707,11 +672,22 @@ footer {
   .cta {
     padding: 17px 30px;
     font-size: 17px;
-    letter-spacing: 1px;
   }
 
   .messages h2 {
     font-size: 38px;
+  }
+
+  .messages {
+    padding: 50px 22px;
+  }
+
+  .message {
+    padding: 20px;
+  }
+
+  .message h3 {
+    font-size: 28px;
   }
 
   .rose-field {
@@ -723,16 +699,15 @@ footer {
   }
 }
 
-/* =========================
-   ACCESSIBILITÉ
-========================= */
+/* ACCESSIBILITÉ */
 
 @media (prefers-reduced-motion: reduce) {
-
   .fog,
   .petal,
   .field-rose,
-  .content {
+  .content,
+  .message,
+  .loading-heart {
     animation: none;
   }
 
@@ -750,25 +725,17 @@ footer {
 
 <body>
 
-<!-- =========================
-     PAGE D'ACCUEIL
-========================== -->
+<!-- PAGE D'ACCUEIL -->
 
 <section class="hero" id="home">
-
-  <!-- DÉCOR DE SECOURS -->
 
   <div class="fallback-scenery" aria-hidden="true">
     <div class="moon"></div>
     <div class="castle"></div>
   </div>
 
-  <!-- IMAGE DU CHÂTEAU -->
-
   <div class="castle-background" aria-hidden="true"></div>
   <div class="dark-overlay" aria-hidden="true"></div>
-
-  <!-- BRUME ANIMÉE -->
 
   <div class="fog-container" aria-hidden="true">
     <div class="fog fog-one"></div>
@@ -776,32 +743,21 @@ footer {
     <div class="fog fog-three"></div>
   </div>
 
-  <!-- PLUIE DE PÉTALES -->
-
-  <div
-    class="petals-container"
-    id="petalsContainer"
-    aria-hidden="true">
+  <div class="petals-container"
+       id="petalsContainer"
+       aria-hidden="true">
   </div>
 
-  <!-- CADRE VICTORIEN -->
-
   <div class="victorian-frame" aria-hidden="true">
-
     <div class="corner top-left"></div>
     <div class="corner top-right"></div>
     <div class="corner bottom-left"></div>
     <div class="corner bottom-right"></div>
-
   </div>
-
-  <!-- TEXTE PRINCIPAL -->
 
   <div class="content">
 
-    <div class="ornament">
-      ❦ ♡ ❦
-    </div>
+    <div class="ornament">❦ ♡ ❦</div>
 
     <h1>
       Même dans les ténèbres,<br>
@@ -828,25 +784,18 @@ footer {
 
   </div>
 
-  <!-- CHAMP DE ROSES -->
-
-  <div
-    class="rose-field"
-    id="roseField"
-    aria-hidden="true">
+  <div class="rose-field"
+       id="roseField"
+       aria-hidden="true">
   </div>
 
 </section>
 
-<!-- =========================
-     PAGE DES MESSAGES AUDIO
-========================== -->
+<!-- PAGE DES MESSAGES AUDIO -->
 
 <section class="messages" id="messages">
 
-  <div class="ornament">
-    ❦ ♡ ❦
-  </div>
+  <div class="ornament">❦ ♡ ❦</div>
 
   <h2>Mes mots pour toi</h2>
 
@@ -854,13 +803,14 @@ footer {
     Chaque message est un petit morceau de mon cœur.
   </p>
 
-  <div class="message-list" id="messageList">
+  <div class="message-count"
+       id="messageCount"
+       aria-live="polite">
+  </div>
 
-    <div class="empty">
-      Nos premiers souvenirs audio<br>
-      seront bientôt réunis ici... 🥀
-    </div>
-
+  <div class="message-list"
+       id="messageList"
+       aria-live="polite">
   </div>
 
   <button class="cta" onclick="goHome()">
@@ -869,13 +819,20 @@ footer {
 
 </section>
 
-<!-- PIED DE PAGE -->
-
 <footer>
   Fait avec amour, rien que pour toi. ♥
 </footer>
 
 <script>
+
+/* =========================
+   CONNEXION GOOGLE SHEETS
+========================= */
+
+const SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQn1DLlBW0G_YSOVwAkBIaBDmtiAEc01_5IMQC8P6VIG78t1gjR7VVxkRVo5H6sb4EjfV9LBfmuYHf-/pub?gid=0&single=true&output=csv";
+
+let chargementActuel = 0;
 
 /* =========================
    NAVIGATION
@@ -884,23 +841,361 @@ footer {
 function showMessages() {
 
   document.getElementById("home").style.display = "none";
-
   document.getElementById("messages").style.display = "block";
 
   window.scrollTo(0, 0);
+
+  loadMessages();
 }
 
 function goHome() {
 
-  document.querySelectorAll("audio").forEach(audio => {
-    audio.pause();
-  });
+  chargementActuel++;
+
+  // Retire les lecteurs pour arrêter les audios.
+
+  document.getElementById("messageList").replaceChildren();
 
   document.getElementById("messages").style.display = "none";
-
   document.getElementById("home").style.display = "flex";
 
   window.scrollTo(0, 0);
+}
+
+/* =========================
+   LECTURE DU FICHIER CSV
+========================= */
+
+function parseCSV(text) {
+
+  const rows = [];
+
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  text = text.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < text.length; i++) {
+
+    const char = text[i];
+
+    if (char === '"') {
+
+      if (inQuotes && text[i + 1] === '"') {
+
+        field += '"';
+        i++;
+
+      } else {
+
+        inQuotes = !inQuotes;
+      }
+
+    } else if (char === "," && !inQuotes) {
+
+      row.push(field);
+      field = "";
+
+    } else if (
+      (char === "\n" || char === "\r") &&
+      !inQuotes
+    ) {
+
+      if (char === "\r" && text[i + 1] === "\n") {
+        i++;
+      }
+
+      row.push(field);
+      rows.push(row);
+
+      row = [];
+      field = "";
+
+    } else {
+
+      field += char;
+    }
+  }
+
+  if (field !== "" || row.length > 0) {
+
+    row.push(field);
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+/* =========================
+   RÉCUPÉRATION ID GOOGLE DRIVE
+========================= */
+
+function getDriveId(link) {
+
+  try {
+
+    const url = new URL(link);
+
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== "drive.google.com"
+    ) {
+      return null;
+    }
+
+    const match = url.pathname.match(
+      /\/file\/d\/([a-zA-Z0-9_-]+)/
+    );
+
+    const id = match
+      ? match[1]
+      : url.searchParams.get("id");
+
+    return id && /^[a-zA-Z0-9_-]+$/.test(id)
+      ? id
+      : null;
+
+  } catch {
+
+    return null;
+  }
+}
+
+/* =========================
+   CRÉATION DES CARTES AUDIO
+========================= */
+
+function createMessage(titre, date, description, audio) {
+
+  const card = document.createElement("article");
+
+  card.className = "message";
+
+  const decoration = document.createElement("div");
+
+  decoration.className = "message-decoration";
+  decoration.textContent = "━━━━ ❦ ♡ ❦ ━━━━";
+
+  const title = document.createElement("h3");
+
+  title.textContent = titre || "Un message pour toi";
+
+  const dateElement = document.createElement("span");
+
+  dateElement.className = "message-date";
+  dateElement.textContent = date;
+
+  const descriptionElement = document.createElement("p");
+
+  descriptionElement.textContent = description;
+
+  card.append(
+    decoration,
+    title,
+    dateElement,
+    descriptionElement
+  );
+
+  const driveId = getDriveId(audio);
+
+  if (driveId) {
+
+    const audioContainer = document.createElement("div");
+
+    audioContainer.className = "audio-container";
+
+    const iframe = document.createElement("iframe");
+
+    const previewUrl = new URL(
+      "https://drive.google.com/file/d/" +
+      driveId +
+      "/preview"
+    );
+
+    const originalUrl = new URL(audio);
+
+    const resourceKey =
+      originalUrl.searchParams.get("resourcekey");
+
+    if (resourceKey) {
+
+      previewUrl.searchParams.set(
+        "resourcekey",
+        resourceKey
+      );
+    }
+
+    iframe.src = previewUrl.href;
+    iframe.title = "Message audio : " + titre;
+    iframe.loading = "lazy";
+    iframe.allow = "autoplay";
+
+    audioContainer.appendChild(iframe);
+
+    card.appendChild(audioContainer);
+
+    // Lien de secours si le lecteur intégré ne fonctionne pas.
+
+    const fallback = document.createElement("a");
+
+    fallback.className = "audio-link";
+    fallback.href = originalUrl.href;
+    fallback.target = "_blank";
+    fallback.rel = "noopener noreferrer";
+
+    fallback.textContent =
+      "Écouter directement sur Google Drive ↗";
+
+    card.appendChild(fallback);
+
+  } else {
+
+    const error = document.createElement("p");
+
+    error.textContent =
+      "Ce message audio est momentanément indisponible.";
+
+    card.appendChild(error);
+  }
+
+  const bottom = document.createElement("div");
+
+  bottom.className = "message-decoration";
+  bottom.textContent = "♥";
+
+  card.appendChild(bottom);
+
+  return card;
+}
+
+/* =========================
+   CHARGEMENT DES MESSAGES
+========================= */
+
+async function loadMessages() {
+
+  const requestId = ++chargementActuel;
+
+  const messageList =
+    document.getElementById("messageList");
+
+  const messageCount =
+    document.getElementById("messageCount");
+
+  messageCount.textContent = "";
+
+  messageList.innerHTML = `
+    <div class="empty">
+      <span class="loading-heart">♥</span>
+      Quelques instants...<br>
+      Mes mots arrivent jusqu'à toi.
+    </div>
+  `;
+
+  try {
+
+    const response = await fetch(
+      SHEET_URL + "&_=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Google Sheets inaccessible");
+    }
+
+    const csv = await response.text();
+
+    const rows = parseCSV(csv);
+
+    const headers = (rows[0] || []).map(
+      value => value.trim().toLowerCase()
+    );
+
+    const expected = [
+      "titre",
+      "date",
+      "description",
+      "audio",
+      "visible"
+    ];
+
+    const indexes = expected.map(
+      name => headers.indexOf(name)
+    );
+
+    if (indexes.some(index => index === -1)) {
+      throw new Error("Colonnes Google Sheets incorrectes");
+    }
+
+    const messages = rows.slice(1).filter(row => {
+
+      const titre = (row[indexes[0]] || "").trim();
+
+      const visible = (row[indexes[4]] || "")
+        .trim()
+        .toUpperCase();
+
+      return titre !== "" && visible === "OUI";
+    });
+
+    if (requestId !== chargementActuel) {
+      return;
+    }
+
+    messageList.replaceChildren();
+
+    if (messages.length === 0) {
+
+      messageList.innerHTML = `
+        <div class="empty">
+          🥀<br><br>
+          Nos premiers souvenirs audio<br>
+          seront bientôt réunis ici...
+        </div>
+      `;
+
+      return;
+    }
+
+    messageCount.textContent =
+      messages.length === 1
+        ? "♡ 1 message d'amour ♡"
+        : "♡ " + messages.length + " messages d'amour ♡";
+
+    // Les dernières lignes ajoutées apparaissent en premier.
+
+    messages.reverse().forEach(row => {
+
+      const card = createMessage(
+        row[indexes[0]] || "",
+        row[indexes[1]] || "",
+        row[indexes[2]] || "",
+        row[indexes[3]] || ""
+      );
+
+      messageList.appendChild(card);
+    });
+
+  } catch (error) {
+
+    if (requestId !== chargementActuel) {
+      return;
+    }
+
+    console.error(error);
+
+    messageList.innerHTML = `
+      <div class="empty">
+        🥀<br><br>
+        Mes mots se sont momentanément perdus
+        dans la brume...<br><br>
+        <button class="cta" onclick="loadMessages()">
+          Réessayer
+        </button>
+      </div>
+    `;
+  }
 }
 
 /* =========================
@@ -917,20 +1212,16 @@ const ornamentSVG = `
   <path d="M5 95 V5 H95"/>
   <path d="M12 75 V12 H75"/>
 
-  <path d="M12 45
-           C45 45 45 12 75 12
+  <path d="M12 45 C45 45 45 12 75 12
            C55 25 70 42 82 25"/>
 
-  <path d="M12 75
-           C12 50 45 45 45 12
+  <path d="M12 75 C12 50 45 45 45 12
            C25 32 12 25 25 18"/>
 
-  <path d="M20 20
-           C50 5 60 35 35 35
+  <path d="M20 20 C50 5 60 35 35 35
            C15 35 35 60 5 65"/>
 
-  <path d="M25 25
-           C35 15 45 25 35 30
+  <path d="M25 25 C35 15 45 25 35 30
            C25 35 20 25 25 25"/>
 
   <path d="M12 55 Q35 40 28 60 Q15 70 12 55"
@@ -946,6 +1237,7 @@ const ornamentSVG = `
 `;
 
 document.querySelectorAll(".corner").forEach(corner => {
+
   corner.innerHTML = ornamentSVG;
 });
 
@@ -964,23 +1256,12 @@ for (let i = 0; i < nombreDeRoses; i++) {
   rose.className = "field-rose";
   rose.textContent = "🌹";
 
-  rose.style.left =
-    Math.random() * 100 + "%";
-
-  rose.style.bottom =
-    Math.random() * 65 - 15 + "px";
-
-  rose.style.fontSize =
-    20 + Math.random() * 45 + "px";
-
-  rose.style.opacity =
-    0.45 + Math.random() * 0.55;
-
-  rose.style.animationDelay =
-    -Math.random() * 5 + "s";
-
-  rose.style.animationDuration =
-    3 + Math.random() * 4 + "s";
+  rose.style.left = Math.random() * 100 + "%";
+  rose.style.bottom = Math.random() * 65 - 15 + "px";
+  rose.style.fontSize = 20 + Math.random() * 45 + "px";
+  rose.style.opacity = .45 + Math.random() * .55;
+  rose.style.animationDelay = -Math.random() * 5 + "s";
+  rose.style.animationDuration = 3 + Math.random() * 4 + "s";
 
   roseField.appendChild(rose);
 }
@@ -1003,23 +1284,12 @@ for (let i = 0; i < nombreDePetales; i++) {
 
   const taille = 7 + Math.random() * 12;
 
-  petal.style.left =
-    Math.random() * 100 + "%";
-
-  petal.style.width =
-    taille + "px";
-
-  petal.style.height =
-    taille * 1.4 + "px";
-
-  petal.style.opacity =
-    0.3 + Math.random() * 0.7;
-
-  petal.style.animationDuration =
-    9 + Math.random() * 15 + "s";
-
-  petal.style.animationDelay =
-    -Math.random() * 24 + "s";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.width = taille + "px";
+  petal.style.height = taille * 1.4 + "px";
+  petal.style.opacity = .3 + Math.random() * .7;
+  petal.style.animationDuration = 9 + Math.random() * 15 + "s";
+  petal.style.animationDelay = -Math.random() * 24 + "s";
 
   petalsContainer.appendChild(petal);
 }
