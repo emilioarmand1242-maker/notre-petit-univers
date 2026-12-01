@@ -5,192 +5,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Même dans les ténèbres, mon cœur te choisit</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; margin:0; padding:0; }
 
 body {
-  background: #09070a;
-  color: #eadde0;
-  font-family: 'Cormorant Garamond', serif;
-  min-height: 100vh;
+  background:#09060a;
+  color:#f0dce2;
+  font-family:'Cormorant Garamond',serif;
 }
 
 .hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 35px 20px;
-  position: relative;
-  overflow: hidden;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:60px 20px;
   background:
-    radial-gradient(ellipse at 50% 35%, #49202c 0%, transparent 48%),
-    linear-gradient(to bottom, #100c15, #211018 65%, #09070a);
+    radial-gradient(ellipse at 72% 22%,#6c3440 0%,transparent 24%),
+    radial-gradient(ellipse at 20% 80%,#481523 0%,transparent 35%),
+    linear-gradient(145deg,#08070c,#21111c 55%,#090609);
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: #ead8d1;
-  opacity: 0.75;
-  top: 12%;
-  left: calc(50% - 90px);
-  box-shadow: 0 0 70px #c8a0a0;
+.moon {
+  position:absolute;
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff5e8,#d8bfc0 65%,#927d89);
+  top:9%;
+  right:17%;
+  box-shadow:0 0 45px #d9aebc,0 0 110px #8e526c;
+  opacity:.85;
 }
 
-.hero::after {
-  content: "♜";
-  position: absolute;
-  bottom: -65px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 300px;
-  color: #080609;
-  opacity: 0.8;
-  pointer-events: none;
+.castle {
+  position:absolute;
+  bottom:0;
+  right:0;
+  width:43%;
+  height:65%;
+  opacity:.52;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 10%,#08060a 10% 24%,transparent 24% 34%,#08060a 34% 48%,transparent 48% 58%,#08060a 58% 73%,transparent 73%),
+    linear-gradient(to top,#050407 0%,#100a12 55%,transparent 100%);
+  clip-path:polygon(0 100%,0 45%,12% 45%,12% 28%,18% 28%,18% 40%,28% 40%,28% 15%,34% 0,40% 15%,40% 40%,52% 40%,52% 25%,59% 25%,59% 43%,70% 43%,70% 10%,77% 0,84% 10%,84% 45%,100% 45%,100% 100%);
 }
 
 .content {
-  position: relative;
-  z-index: 2;
-  max-width: 750px;
+  position:relative;
+  z-index:2;
+  max-width:760px;
 }
 
-.rose {
-  color: #b64b62;
-  font-size: 36px;
-  margin-bottom: 25px;
+.ornament {
+  color:#c47b91;
+  font-size:30px;
+  letter-spacing:12px;
+  margin:25px 0;
 }
 
 h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(27px, 5vw, 48px);
-  font-weight: 400;
-  line-height: 1.5;
-  color: #f0dce0;
-  text-shadow: 0 0 20px #a34d60;
+  font-family:'Cinzel',serif;
+  font-size:clamp(27px,5vw,49px);
+  font-weight:400;
+  line-height:1.5;
+  text-shadow:0 0 25px #a44765;
 }
 
+h1 span { color:#df94aa; }
+
 .subtitle {
-  font-size: 23px;
-  font-style: italic;
-  color: #d5aeb8;
-  margin-top: 24px;
-  line-height: 1.6;
+  font-size:25px;
+  font-style:italic;
+  color:#e0bac7;
+  line-height:1.5;
+  margin:25px 0;
 }
 
 .intro {
-  font-size: 19px;
-  color: #c8b8bd;
-  margin-top: 15px;
+  font-size:20px;
+  color:#cbb3bd;
+  line-height:1.6;
 }
 
-button {
-  margin-top: 45px;
-  padding: 17px 35px;
-  background: transparent;
-  color: #f1dce1;
-  border: 1px solid #a24d63;
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: 0.4s;
+.cta {
+  display:inline-block;
+  margin-top:42px;
+  padding:18px 35px;
+  border:1px solid #a65370;
+  background:linear-gradient(135deg,#401626,#180b13);
+  color:#f8dce5;
+  font-family:'Cinzel',serif;
+  font-size:13px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.35s;
+  box-shadow:0 0 20px #70283d55;
 }
 
-button:hover {
-  background: #642b3d;
-  box-shadow: 0 0 30px #8c354f;
-  transform: translateY(-3px);
+.cta:hover {
+  background:#702b43;
+  box-shadow:0 0 35px #a44765;
+  transform:translateY(-3px);
+}
+
+.roses {
+  position:absolute;
+  bottom:25px;
+  left:25px;
+  font-size:45px;
+  filter:drop-shadow(0 0 12px #8e173c);
+  opacity:.8;
 }
 
 .messages {
-  display: none;
-  min-height: 100vh;
-  padding: 90px 20px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #351923, transparent 65%),
-    #09070a;
+  display:none;
+  min-height:100vh;
+  padding:85px 20px;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#3b1727,#09060a 65%);
 }
 
 .messages h2 {
-  font-family: 'Cinzel', serif;
-  font-size: 30px;
-  font-weight: 400;
-  color: #e8c4ce;
+  font-family:'Cinzel',serif;
+  font-weight:400;
+  font-size:32px;
+  color:#e7b4c4;
 }
 
-.messages .description {
-  margin: 20px auto 40px;
-  font-size: 20px;
-  color: #c8aeb5;
+.description {
+  font-size:21px;
+  font-style:italic;
+  margin:20px 0 45px;
+  color:#c9a6b2;
 }
 
 .message-list {
-  max-width: 650px;
-  margin: auto;
-}
-
-.message {
-  background: #1a1016;
-  border: 1px solid #653347;
-  padding: 25px;
-  margin: 18px 0;
-  text-align: left;
-}
-
-.message h3 {
-  color: #e6c2cb;
-  font-size: 23px;
-  font-weight: 500;
-}
-
-.message p {
-  color: #ad929a;
-  margin: 8px 0 15px;
-  font-size: 17px;
-}
-
-audio {
-  width: 100%;
+  max-width:650px;
+  margin:auto;
 }
 
 .empty {
-  border: 1px solid #553040;
-  padding: 35px 20px;
-  color: #c9aab4;
-  font-size: 20px;
-  font-style: italic;
+  padding:40px 20px;
+  border:1px solid #71354c;
+  background:#170e15;
+  font-size:21px;
+  font-style:italic;
+  color:#d7b6c2;
 }
 
-.back {
-  margin-top: 35px;
-}
+.back { margin-top:40px; }
 
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #826b74;
-  font-size: 16px;
-  background: #09070a;
+  text-align:center;
+  padding:25px;
+  color:#997783;
+  background:#09060a;
+  font-size:17px;
 }
 
-@media (max-width: 500px) {
-  .subtitle { font-size: 20px; }
-  button { padding: 15px 20px; }
+@media(max-width:600px) {
+  .moon { width:90px;height:90px;right:10%;top:8%; }
+  .castle { width:80%;height:45%; }
+  .subtitle { font-size:21px; }
+  .intro { font-size:18px; }
+  .roses { font-size:28px; }
+  .cta { padding:16px 20px;font-size:11px; }
 }
 </style>
 </head>
@@ -198,14 +184,18 @@ footer {
 <body>
 
 <section class="hero" id="home">
-  <div class="content">
+  <div class="moon"></div>
+  <div class="castle"></div>
 
-    <div class="rose">🥀</div>
+  <div class="content">
+    <div class="ornament">♡ ━━━━━ ♡ ━━━━━ ♡</div>
 
     <h1>
       Même dans les ténèbres,<br>
-      mon cœur te choisit.
+      <span>mon cœur te choisit.</span>
     </h1>
+
+    <div class="ornament">༺ ♥ ༻</div>
 
     <p class="subtitle">
       Parce que même lorsque le monde s'éteint,<br>
@@ -217,29 +207,31 @@ footer {
       et tout l'amour que je porte pour toi.
     </p>
 
-    <button onclick="showMessages()">
-      ♥ &nbsp; DÉCOUVRIR MES MESSAGES &nbsp; ♥
+    <button class="cta" onclick="showMessages()">
+      ♥ Découvrir mes messages ♥
     </button>
-
   </div>
+
+  <div class="roses">🥀</div>
 </section>
 
 <section class="messages" id="messages">
-
-  <div class="rose">🥀</div>
-
+  <div class="ornament">♡ ━━━━━ ♡</div>
   <h2>Mes mots pour toi</h2>
-
   <p class="description">
     Chaque message est un petit morceau de mon cœur.
   </p>
 
-  <div class="message-list" id="messageList"></div>
+  <div class="message-list" id="messageList">
+    <div class="empty">
+      Nos premiers souvenirs audio<br>
+      seront bientôt réunis ici... 🥀
+    </div>
+  </div>
 
-  <button class="back" onclick="goHome()">
-    RETOUR À L'ACCUEIL
+  <button class="cta back" onclick="goHome()">
+    Retour à l'accueil
   </button>
-
 </section>
 
 <footer>
@@ -247,60 +239,17 @@ footer {
 </footer>
 
 <script>
-
-// Tes messages audio seront ajoutés ici plus tard.
-const messages = [];
-
 function showMessages() {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("messages").style.display = "block";
-  window.scrollTo(0, 0);
-  displayMessages();
+  document.getElementById("home").style.display="none";
+  document.getElementById("messages").style.display="block";
+  window.scrollTo(0,0);
 }
 
 function goHome() {
-  document.getElementById("messages").style.display = "none";
-  document.getElementById("home").style.display = "flex";
-  window.scrollTo(0, 0);
+  document.getElementById("messages").style.display="none";
+  document.getElementById("home").style.display="flex";
+  window.scrollTo(0,0);
 }
-
-function displayMessages() {
-  const list = document.getElementById("messageList");
-  list.innerHTML = "";
-
-  if (messages.length === 0) {
-    list.innerHTML = `
-      <div class="empty">
-        Nos premiers souvenirs audio<br>
-        seront bientôt réunis ici... ❤️
-      </div>
-    `;
-    return;
-  }
-
-  messages.forEach(message => {
-    const item = document.createElement("div");
-    item.className = "message";
-
-    const title = document.createElement("h3");
-    title.textContent = message.title;
-
-    const date = document.createElement("p");
-    date.textContent = message.date;
-
-    const description = document.createElement("p");
-    description.textContent = message.description || "";
-
-    const player = document.createElement("audio");
-    player.controls = true;
-    player.preload = "none";
-    player.src = message.audio;
-
-    item.append(title, date, description, player);
-    list.appendChild(item);
-  });
-}
-
 </script>
 
 </body>
