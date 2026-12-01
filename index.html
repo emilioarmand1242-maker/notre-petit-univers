@@ -4,198 +4,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Même dans les ténèbres, mon cœur te choisit</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  background:#09060a;
-  color:#f0dce2;
-  font-family:'Cormorant Garamond',serif;
+  background: #09060a;
+  color: #f0dce2;
+  font-family: 'Cormorant Garamond', serif;
 }
+
+/* =========================
+   PAGE D'ACCUEIL
+========================= */
 
 .hero {
-  min-height:100vh;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:60px 20px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px 170px;
+
   background:
-    radial-gradient(ellipse at 72% 22%,#6c3440 0%,transparent 24%),
-    radial-gradient(ellipse at 20% 80%,#481523 0%,transparent 35%),
-    linear-gradient(145deg,#08070c,#21111c 55%,#090609);
+    radial-gradient(ellipse at 72% 22%, #6c3440 0%, transparent 24%),
+    radial-gradient(ellipse at 20% 80%, #481523 0%, transparent 35%),
+    linear-gradient(145deg, #08070c, #21111c 55%, #090609);
 }
+
+/* =========================
+   PLEINE LUNE
+========================= */
 
 .moon {
-  position:absolute;
-  width:145px;
-  height:145px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fff5e8,#d8bfc0 65%,#927d89);
-  top:9%;
-  right:17%;
-  box-shadow:0 0 45px #d9aebc,0 0 110px #8e526c;
-  opacity:.85;
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff5e8,
+    #d8bfc0 65%,
+    #927d89
+  );
+
+  top: 9%;
+  right: 17%;
+
+  box-shadow:
+    0 0 45px #d9aebc,
+    0 0 110px #8e526c;
+
+  opacity: 0.85;
 }
+
+/* =========================
+   CHÂTEAU GOTHIQUE
+========================= */
 
 .castle {
-  position:absolute;
-  bottom:0;
-  right:0;
-  width:43%;
-  height:65%;
-  opacity:.52;
-  pointer-events:none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 43%;
+  height: 65%;
+  opacity: 0.52;
+  pointer-events: none;
+
   background:
-    linear-gradient(90deg,transparent 10%,#08060a 10% 24%,transparent 24% 34%,#08060a 34% 48%,transparent 48% 58%,#08060a 58% 73%,transparent 73%),
-    linear-gradient(to top,#050407 0%,#100a12 55%,transparent 100%);
-  clip-path:polygon(0 100%,0 45%,12% 45%,12% 28%,18% 28%,18% 40%,28% 40%,28% 15%,34% 0,40% 15%,40% 40%,52% 40%,52% 25%,59% 25%,59% 43%,70% 43%,70% 10%,77% 0,84% 10%,84% 45%,100% 45%,100% 100%);
+    linear-gradient(
+      90deg,
+      transparent 10%,
+      #08060a 10% 24%,
+      transparent 24% 34%,
+      #08060a 34% 48%,
+      transparent 48% 58%,
+      #08060a 58% 73%,
+      transparent 73%
+    ),
+    linear-gradient(
+      to top,
+      #050407 0%,
+      #100a12 55%,
+      transparent 100%
+    );
+
+  clip-path: polygon(
+    0 100%,
+    0 45%,
+    12% 45%,
+    12% 28%,
+    18% 28%,
+    18% 40%,
+    28% 40%,
+    28% 15%,
+    34% 0,
+    40% 15%,
+    40% 40%,
+    52% 40%,
+    52% 25%,
+    59% 25%,
+    59% 43%,
+    70% 43%,
+    70% 10%,
+    77% 0,
+    84% 10%,
+    84% 45%,
+    100% 45%,
+    100% 100%
+  );
 }
 
+/* =========================
+   CHAMP DE ROSES
+========================= */
+
+.rose-field {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse at bottom,
+    #650d293b,
+    transparent 75%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 80%,
+    transparent 100%
+  );
+}
+
+.field-rose {
+  position: absolute;
+  display: block;
+  transform-origin: bottom center;
+
+  filter: drop-shadow(0 0 8px #650d29);
+
+  animation: roseSway 5s ease-in-out infinite alternate;
+}
+
+@keyframes roseSway {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* =========================
+   TEXTES ROMANTIQUES
+========================= */
+
 .content {
-  position:relative;
-  z-index:2;
-  max-width:760px;
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
 }
 
 .ornament {
-  color:#c47b91;
-  font-size:30px;
-  letter-spacing:12px;
-  margin:25px 0;
+  color: #c47b91;
+  font-size: 30px;
+  letter-spacing: 12px;
+  margin: 25px 0;
 }
 
 h1 {
-  font-family:'Cinzel',serif;
-  font-size:clamp(27px,5vw,49px);
-  font-weight:400;
-  line-height:1.5;
-  text-shadow:0 0 25px #a44765;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 5vw, 49px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-shadow: 0 0 25px #a44765;
 }
 
-h1 span { color:#df94aa; }
+h1 span {
+  color: #df94aa;
+}
 
 .subtitle {
-  font-size:25px;
-  font-style:italic;
-  color:#e0bac7;
-  line-height:1.5;
-  margin:25px 0;
+  font-size: 25px;
+  font-style: italic;
+  color: #e0bac7;
+  line-height: 1.5;
+  margin: 25px 0;
 }
 
 .intro {
-  font-size:20px;
-  color:#cbb3bd;
-  line-height:1.6;
+  font-size: 20px;
+  color: #cbb3bd;
+  line-height: 1.6;
 }
 
+/* =========================
+   BOUTONS
+========================= */
+
 .cta {
-  display:inline-block;
-  margin-top:42px;
-  padding:18px 35px;
-  border:1px solid #a65370;
-  background:linear-gradient(135deg,#401626,#180b13);
-  color:#f8dce5;
-  font-family:'Cinzel',serif;
-  font-size:13px;
-  letter-spacing:2px;
-  cursor:pointer;
-  transition:.35s;
-  box-shadow:0 0 20px #70283d55;
+  display: inline-block;
+  margin-top: 42px;
+  padding: 18px 35px;
+  border: 1px solid #a65370;
+
+  background: linear-gradient(
+    135deg,
+    #401626,
+    #180b13
+  );
+
+  color: #f8dce5;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.35s;
+
+  box-shadow: 0 0 20px #70283d55;
 }
 
 .cta:hover {
-  background:#702b43;
-  box-shadow:0 0 35px #a44765;
-  transform:translateY(-3px);
+  background: #702b43;
+  box-shadow: 0 0 35px #a44765;
+  transform: translateY(-3px);
 }
 
-.roses {
-  position:absolute;
-  bottom:25px;
-  left:25px;
-  font-size:45px;
-  filter:drop-shadow(0 0 12px #8e173c);
-  opacity:.8;
-}
+/* =========================
+   PAGE DES MESSAGES AUDIO
+========================= */
 
 .messages {
-  display:none;
-  min-height:100vh;
-  padding:85px 20px;
-  text-align:center;
-  background:radial-gradient(ellipse at top,#3b1727,#09060a 65%);
+  display: none;
+  min-height: 100vh;
+  padding: 85px 20px;
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at top,
+    #3b1727,
+    #09060a 65%
+  );
 }
 
 .messages h2 {
-  font-family:'Cinzel',serif;
-  font-weight:400;
-  font-size:32px;
-  color:#e7b4c4;
+  font-family: 'Cinzel', serif;
+  font-weight: 400;
+  font-size: 32px;
+  color: #e7b4c4;
 }
 
 .description {
-  font-size:21px;
-  font-style:italic;
-  margin:20px 0 45px;
-  color:#c9a6b2;
+  font-size: 21px;
+  font-style: italic;
+  margin: 20px 0 45px;
+  color: #c9a6b2;
 }
 
 .message-list {
-  max-width:650px;
-  margin:auto;
+  max-width: 650px;
+  margin: auto;
+}
+
+.message {
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid #71354c;
+  background: #170e15;
+  text-align: left;
+}
+
+.message h3 {
+  font-size: 25px;
+  color: #e7b4c4;
+  margin-bottom: 10px;
+}
+
+.message p {
+  font-size: 18px;
+  color: #c9a6b2;
+  margin-bottom: 15px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 10px;
 }
 
 .empty {
-  padding:40px 20px;
-  border:1px solid #71354c;
-  background:#170e15;
-  font-size:21px;
-  font-style:italic;
-  color:#d7b6c2;
+  padding: 40px 20px;
+  border: 1px solid #71354c;
+  background: #170e15;
+  font-size: 21px;
+  font-style: italic;
+  color: #d7b6c2;
 }
 
-.back { margin-top:40px; }
+.back {
+  margin-top: 40px;
+}
+
+/* =========================
+   PIED DE PAGE
+========================= */
 
 footer {
-  text-align:center;
-  padding:25px;
-  color:#997783;
-  background:#09060a;
-  font-size:17px;
+  text-align: center;
+  padding: 25px;
+  color: #997783;
+  background: #09060a;
+  font-size: 17px;
 }
 
-@media(max-width:600px) {
-  .moon { width:90px;height:90px;right:10%;top:8%; }
-  .castle { width:80%;height:45%; }
-  .subtitle { font-size:21px; }
-  .intro { font-size:18px; }
-  .roses { font-size:28px; }
-  .cta { padding:16px 20px;font-size:11px; }
+/* =========================
+   VERSION MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding-bottom: 130px;
+  }
+
+  .moon {
+    width: 90px;
+    height: 90px;
+    right: 10%;
+    top: 8%;
+  }
+
+  .castle {
+    width: 80%;
+    height: 45%;
+  }
+
+  .subtitle {
+    font-size: 21px;
+  }
+
+  .intro {
+    font-size: 18px;
+  }
+
+  .ornament {
+    font-size: 22px;
+    letter-spacing: 5px;
+  }
+
+  .rose-field {
+    height: 110px;
+  }
+
+  .cta {
+    padding: 16px 20px;
+    font-size: 11px;
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+  .field-rose {
+    animation: none;
+  }
+
+  .cta {
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- PAGE D'ACCUEIL -->
+
 <section class="hero" id="home">
+
   <div class="moon"></div>
   <div class="castle"></div>
 
   <div class="content">
-    <div class="ornament">♡ ━━━━━ ♡ ━━━━━ ♡</div>
+
+    <div class="ornament">
+      ♡ ━━━━━ ♡ ━━━━━ ♡
+    </div>
 
     <h1>
       Même dans les ténèbres,<br>
       <span>mon cœur te choisit.</span>
     </h1>
 
-    <div class="ornament">༺ ♥ ༻</div>
+    <div class="ornament">
+      ༺ ♥ ༻
+    </div>
 
     <p class="subtitle">
       Parce que même lorsque le monde s'éteint,<br>
@@ -210,46 +431,118 @@ footer {
     <button class="cta" onclick="showMessages()">
       ♥ Découvrir mes messages ♥
     </button>
+
   </div>
 
-  <div class="roses">🥀</div>
+  <!-- CHAMP DE ROSES -->
+
+  <div
+    class="rose-field"
+    id="roseField"
+    aria-hidden="true">
+  </div>
+
 </section>
 
+<!-- PAGE DES MESSAGES -->
+
 <section class="messages" id="messages">
-  <div class="ornament">♡ ━━━━━ ♡</div>
+
+  <div class="ornament">
+    ♡ ━━━━━ ♡
+  </div>
+
   <h2>Mes mots pour toi</h2>
+
   <p class="description">
     Chaque message est un petit morceau de mon cœur.
   </p>
 
   <div class="message-list" id="messageList">
+
     <div class="empty">
       Nos premiers souvenirs audio<br>
       seront bientôt réunis ici... 🥀
     </div>
+
   </div>
 
   <button class="cta back" onclick="goHome()">
     Retour à l'accueil
   </button>
+
 </section>
+
+<!-- PIED DE PAGE -->
 
 <footer>
   Fait avec amour, rien que pour toi. ♥
 </footer>
 
 <script>
+
+/* =========================
+   NAVIGATION
+========================= */
+
 function showMessages() {
-  document.getElementById("home").style.display="none";
-  document.getElementById("messages").style.display="block";
-  window.scrollTo(0,0);
+
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("messages").style.display = "block";
+
+  window.scrollTo(0, 0);
 }
 
 function goHome() {
-  document.getElementById("messages").style.display="none";
-  document.getElementById("home").style.display="flex";
-  window.scrollTo(0,0);
+
+  document.querySelectorAll("audio").forEach(audio => {
+    audio.pause();
+  });
+
+  document.getElementById("messages").style.display = "none";
+
+  document.getElementById("home").style.display = "flex";
+
+  window.scrollTo(0, 0);
 }
+
+/* =========================
+   GÉNÉRATION DES ROSES
+========================= */
+
+const roseField = document.getElementById("roseField");
+
+// Nombre de roses
+const nombreDeRoses = 100;
+
+for (let i = 0; i < nombreDeRoses; i++) {
+
+  const rose = document.createElement("span");
+
+  rose.className = "field-rose";
+  rose.textContent = "🌹";
+
+  // Position horizontale
+  rose.style.left = Math.random() * 100 + "%";
+
+  // Position verticale
+  rose.style.bottom = Math.random() * 65 - 15 + "px";
+
+  // Taille aléatoire
+  rose.style.fontSize = 20 + Math.random() * 45 + "px";
+
+  // Profondeur et transparence
+  rose.style.opacity = 0.45 + Math.random() * 0.55;
+
+  // Animation aléatoire
+  rose.style.animationDelay = -Math.random() * 5 + "s";
+
+  rose.style.animationDuration = 3 + Math.random() * 4 + "s";
+
+  roseField.appendChild(rose);
+}
+
 </script>
 
 </body>
