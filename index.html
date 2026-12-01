@@ -2,8 +2,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 
 <title>Même dans les ténèbres, mon cœur te choisit</title>
 
@@ -11,16 +13,28 @@
 
 <style>
 
+/* =========================
+   PARAMÈTRES GÉNÉRAUX
+========================= */
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #b99a72;
+  --rose: #df94aa;
+  --burgundy: #641c35;
+  --dark: #09060a;
 }
 
 body {
-  background: #09060a;
+  background: var(--dark);
   color: #f0dce2;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
 }
 
 /* =========================
@@ -29,28 +43,80 @@ body {
 
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 60px 20px 170px;
+
+  padding: 80px 35px 190px;
 
   background:
-    radial-gradient(ellipse at 72% 22%, #6c3440 0%, transparent 24%),
-    radial-gradient(ellipse at 20% 80%, #481523 0%, transparent 35%),
-    linear-gradient(145deg, #08070c, #21111c 55%, #090609);
+    radial-gradient(
+      ellipse at 75% 20%,
+      #583443,
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #08070c,
+      #21111c,
+      #090609
+    );
 }
 
 /* =========================
-   PLEINE LUNE
+   CHÂTEAU VICTORIEN
 ========================= */
+
+.castle-background {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("chateau.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  z-index: -2;
+}
+
+.dark-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 3, 8, 0.15),
+    rgba(5, 3, 8, 0.45) 45%,
+    rgba(5, 3, 8, 0.85)
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   DÉCOR DE SECOURS
+========================= */
+
+.fallback-scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
 
 .moon {
   position: absolute;
-  width: 145px;
-  height: 145px;
+  top: 8%;
+  right: 17%;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
 
   background: radial-gradient(
@@ -60,71 +126,368 @@ body {
     #927d89
   );
 
-  top: 9%;
-  right: 17%;
-
   box-shadow:
     0 0 45px #d9aebc,
     0 0 110px #8e526c;
-
-  opacity: 0.85;
 }
-
-/* =========================
-   CHÂTEAU GOTHIQUE
-========================= */
 
 .castle {
   position: absolute;
-  bottom: 0;
   right: 0;
-  width: 43%;
+  bottom: 0;
+  width: 55%;
   height: 65%;
-  opacity: 0.52;
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent 10%,
-      #08060a 10% 24%,
-      transparent 24% 34%,
-      #08060a 34% 48%,
-      transparent 48% 58%,
-      #08060a 58% 73%,
-      transparent 73%
-    ),
-    linear-gradient(
-      to top,
-      #050407 0%,
-      #100a12 55%,
-      transparent 100%
-    );
+  background: #08060b;
 
   clip-path: polygon(
-    0 100%,
-    0 45%,
-    12% 45%,
-    12% 28%,
-    18% 28%,
-    18% 40%,
-    28% 40%,
-    28% 15%,
-    34% 0,
-    40% 15%,
-    40% 40%,
-    52% 40%,
-    52% 25%,
-    59% 25%,
-    59% 43%,
-    70% 43%,
-    70% 10%,
-    77% 0,
-    84% 10%,
-    84% 45%,
-    100% 45%,
+    0 100%, 0 45%,
+    10% 45%, 10% 25%,
+    15% 10%, 20% 25%,
+    20% 45%, 30% 45%,
+    30% 20%, 36% 0,
+    42% 20%, 42% 45%,
+    55% 45%, 55% 30%,
+    65% 30%, 65% 45%,
+    75% 45%, 75% 20%,
+    82% 0, 89% 20%,
+    89% 45%, 100% 45%,
     100% 100%
   );
+}
+
+/* =========================
+   BRUME ANIMÉE
+========================= */
+
+.fog-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fog {
+  position: absolute;
+  width: 180%;
+  height: 280px;
+  left: -40%;
+  bottom: -60px;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(190, 170, 190, 0.20),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 55% 50%,
+      rgba(180, 160, 180, 0.22),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 50%,
+      rgba(190, 170, 190, 0.18),
+      transparent 40%
+    );
+
+  filter: blur(30px);
+}
+
+.fog-one {
+  animation: fogMove 35s ease-in-out infinite alternate;
+}
+
+.fog-two {
+  bottom: 15px;
+  opacity: 0.6;
+  animation: fogMove 50s ease-in-out infinite alternate-reverse;
+}
+
+.fog-three {
+  bottom: 100px;
+  opacity: 0.3;
+  animation: fogMove 65s ease-in-out infinite alternate;
+}
+
+@keyframes fogMove {
+  from {
+    transform: translateX(-15%) scale(1);
+  }
+  to {
+    transform: translateX(15%) scale(1.2);
+  }
+}
+
+/* =========================
+   CADRE VICTORIEN
+========================= */
+
+.victorian-frame {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(185, 154, 114, 0.45);
+  outline: 1px solid rgba(185, 154, 114, 0.18);
+  outline-offset: 6px;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.corner {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 5px #7d4b38);
+}
+
+.corner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.top-left {
+  top: -3px;
+  left: -3px;
+}
+
+.top-right {
+  top: -3px;
+  right: -3px;
+  transform: scaleX(-1);
+}
+
+.bottom-left {
+  bottom: -3px;
+  left: -3px;
+  transform: scaleY(-1);
+}
+
+.bottom-right {
+  bottom: -3px;
+  right: -3px;
+  transform: scale(-1);
+}
+
+/* =========================
+   CONTENU ROMANTIQUE
+========================= */
+
+.content {
+  position: relative;
+  z-index: 4;
+  max-width: 850px;
+
+  animation: reveal 2.5s ease forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin: 25px auto;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 100px;
+  height: 1px;
+}
+
+.ornament::before {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--gold)
+  );
+}
+
+.ornament::after {
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--gold)
+  );
+}
+
+.heart-symbol {
+  color: #b94c69;
+  text-shadow: 0 0 20px #a32650;
+  font-size: 35px;
+}
+
+h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(27px, 5vw, 53px);
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #f3e5e8;
+
+  text-shadow:
+    0 3px 15px #000,
+    0 0 30px #a44765;
+}
+
+h1 span {
+  color: var(--rose);
+}
+
+.subtitle {
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.6;
+  color: #e0bac7;
+  margin: 25px 0;
+
+  text-shadow: 0 2px 10px #000;
+}
+
+.intro {
+  font-size: 21px;
+  color: #d8c3ca;
+  line-height: 1.6;
+
+  text-shadow: 0 2px 10px #000;
+}
+
+/* =========================
+   BOUTON VICTORIEN
+========================= */
+
+.cta {
+  position: relative;
+  display: inline-block;
+
+  margin-top: 45px;
+  padding: 20px 40px;
+
+  border: 1px solid var(--gold);
+  outline: 1px solid #a6537066;
+  outline-offset: 5px;
+
+  background: linear-gradient(
+    135deg,
+    #501b2e,
+    #190a13,
+    #501b2e
+  );
+
+  color: #f8dce5;
+
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+  transition: 0.4s;
+
+  box-shadow:
+    0 0 25px #70283d66,
+    inset 0 0 15px #a6537033;
+}
+
+.cta::before {
+  content: "❦";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+}
+
+.cta::after {
+  content: "❦";
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+}
+
+.cta:hover {
+  background: #702b43;
+
+  box-shadow:
+    0 0 40px #a44765,
+    inset 0 0 15px #d99aab44;
+
+  transform: translateY(-3px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid #f3d4a7;
+}
+
+/* =========================
+   PLUIE DE PÉTALES
+========================= */
+
+.petals-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+
+  width: 14px;
+  height: 20px;
+
+  border-radius: 70% 30% 65% 35%;
+
+  background: radial-gradient(
+    ellipse at 30% 25%,
+    #cf4664,
+    #8a1636 50%,
+    #390818
+  );
+
+  box-shadow: 0 0 8px #7b163c55;
+
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform:
+      translate3d(0, -40px, 0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translate3d(70px, 50vh, 0)
+      rotate(180deg);
+  }
+
+  100% {
+    transform:
+      translate3d(-50px, 120vh, 0)
+      rotate(360deg);
+  }
 }
 
 /* =========================
@@ -136,14 +499,15 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 160px;
+  height: 170px;
+
   pointer-events: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 2;
 
   background: radial-gradient(
     ellipse at bottom,
-    #650d293b,
+    #650d2944,
     transparent 75%
   );
 
@@ -157,11 +521,13 @@ body {
 .field-rose {
   position: absolute;
   display: block;
+
   transform-origin: bottom center;
 
   filter: drop-shadow(0 0 8px #650d29);
 
-  animation: roseSway 5s ease-in-out infinite alternate;
+  animation:
+    roseSway 5s ease-in-out infinite alternate;
 }
 
 @keyframes roseSway {
@@ -175,87 +541,13 @@ body {
 }
 
 /* =========================
-   TEXTES ROMANTIQUES
-========================= */
-
-.content {
-  position: relative;
-  z-index: 2;
-  max-width: 760px;
-}
-
-.ornament {
-  color: #c47b91;
-  font-size: 30px;
-  letter-spacing: 12px;
-  margin: 25px 0;
-}
-
-h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(27px, 5vw, 49px);
-  font-weight: 400;
-  line-height: 1.5;
-  text-shadow: 0 0 25px #a44765;
-}
-
-h1 span {
-  color: #df94aa;
-}
-
-.subtitle {
-  font-size: 25px;
-  font-style: italic;
-  color: #e0bac7;
-  line-height: 1.5;
-  margin: 25px 0;
-}
-
-.intro {
-  font-size: 20px;
-  color: #cbb3bd;
-  line-height: 1.6;
-}
-
-/* =========================
-   BOUTONS
-========================= */
-
-.cta {
-  display: inline-block;
-  margin-top: 42px;
-  padding: 18px 35px;
-  border: 1px solid #a65370;
-
-  background: linear-gradient(
-    135deg,
-    #401626,
-    #180b13
-  );
-
-  color: #f8dce5;
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: 0.35s;
-
-  box-shadow: 0 0 20px #70283d55;
-}
-
-.cta:hover {
-  background: #702b43;
-  box-shadow: 0 0 35px #a44765;
-  transform: translateY(-3px);
-}
-
-/* =========================
-   PAGE DES MESSAGES AUDIO
+   PAGE DES MESSAGES
 ========================= */
 
 .messages {
   display: none;
   min-height: 100vh;
+
   padding: 85px 20px;
   text-align: center;
 
@@ -267,7 +559,7 @@ h1 span {
 }
 
 .messages h2 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', Georgia, serif;
   font-weight: 400;
   font-size: 32px;
   color: #e7b4c4;
@@ -319,10 +611,6 @@ audio {
   color: #d7b6c2;
 }
 
-.back {
-  margin-top: 40px;
-}
-
 /* =========================
    PIED DE PAGE
 ========================= */
@@ -342,14 +630,27 @@ footer {
 @media (max-width: 600px) {
 
   .hero {
-    padding-bottom: 130px;
+    padding: 60px 25px 145px;
+  }
+
+  .castle-background {
+    background-position: 65% center;
+  }
+
+  .victorian-frame {
+    inset: 12px;
+    outline-offset: 3px;
+  }
+
+  .corner {
+    width: 45px;
+    height: 45px;
   }
 
   .moon {
     width: 90px;
     height: 90px;
     right: 10%;
-    top: 8%;
   }
 
   .castle {
@@ -366,24 +667,40 @@ footer {
   }
 
   .ornament {
-    font-size: 22px;
-    letter-spacing: 5px;
+    font-size: 23px;
   }
 
-  .rose-field {
-    height: 110px;
+  .ornament::before,
+  .ornament::after {
+    width: 55px;
   }
 
   .cta {
-    padding: 16px 20px;
+    padding: 17px 25px;
     font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .rose-field {
+    height: 115px;
+  }
+
+  .fog {
+    height: 180px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .field-rose {
+  .fog,
+  .petal,
+  .field-rose,
+  .content {
     animation: none;
+  }
+
+  .petals-container {
+    display: none;
   }
 
   .cta {
@@ -400,13 +717,49 @@ footer {
 
 <section class="hero" id="home">
 
-  <div class="moon"></div>
-  <div class="castle"></div>
+  <!-- DÉCOR -->
+
+  <div class="fallback-scenery" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="castle"></div>
+  </div>
+
+  <div class="castle-background" aria-hidden="true"></div>
+  <div class="dark-overlay" aria-hidden="true"></div>
+
+  <!-- BRUME -->
+
+  <div class="fog-container" aria-hidden="true">
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="fog fog-three"></div>
+  </div>
+
+  <!-- PÉTALES -->
+
+  <div
+    class="petals-container"
+    id="petalsContainer"
+    aria-hidden="true">
+  </div>
+
+  <!-- CADRE VICTORIEN -->
+
+  <div class="victorian-frame" aria-hidden="true">
+
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+
+  </div>
+
+  <!-- TEXTE PRINCIPAL -->
 
   <div class="content">
 
     <div class="ornament">
-      ♡ ━━━━━ ♡ ━━━━━ ♡
+      ❦ ♡ ❦
     </div>
 
     <h1>
@@ -415,7 +768,7 @@ footer {
     </h1>
 
     <div class="ornament">
-      ༺ ♥ ༻
+      <span class="heart-symbol">♥</span>
     </div>
 
     <p class="subtitle">
@@ -444,12 +797,12 @@ footer {
 
 </section>
 
-<!-- PAGE DES MESSAGES -->
+<!-- PAGE DES MESSAGES AUDIO -->
 
 <section class="messages" id="messages">
 
   <div class="ornament">
-    ♡ ━━━━━ ♡
+    ❦ ♡ ❦
   </div>
 
   <h2>Mes mots pour toi</h2>
@@ -467,7 +820,7 @@ footer {
 
   </div>
 
-  <button class="cta back" onclick="goHome()">
+  <button class="cta" onclick="goHome()">
     Retour à l'accueil
   </button>
 
@@ -508,12 +861,57 @@ function goHome() {
 }
 
 /* =========================
+   ORNEMENTS VICTORIENS
+========================= */
+
+const ornamentSVG = `
+<svg viewBox="0 0 100 100"
+     xmlns="http://www.w3.org/2000/svg"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.5">
+
+  <path d="M5 95 V5 H95"/>
+  <path d="M12 75 V12 H75"/>
+
+  <path d="M12 45
+           C45 45 45 12 75 12
+           C55 25 70 42 82 25"/>
+
+  <path d="M12 75
+           C12 50 45 45 45 12
+           C25 32 12 25 25 18"/>
+
+  <path d="M20 20
+           C50 5 60 35 35 35
+           C15 35 35 60 5 65"/>
+
+  <path d="M25 25
+           C35 15 45 25 35 30
+           C25 35 20 25 25 25"/>
+
+  <path d="M12 55 Q35 40 28 60 Q15 70 12 55"
+        fill="currentColor"/>
+
+  <path d="M55 12 Q40 35 60 28 Q70 15 55 12"
+        fill="currentColor"/>
+
+  <circle cx="12" cy="12" r="4"
+          fill="currentColor"/>
+
+</svg>
+`;
+
+document.querySelectorAll(".corner").forEach(corner => {
+  corner.innerHTML = ornamentSVG;
+});
+
+/* =========================
    GÉNÉRATION DES ROSES
 ========================= */
 
 const roseField = document.getElementById("roseField");
 
-// Nombre de roses
 const nombreDeRoses = 100;
 
 for (let i = 0; i < nombreDeRoses; i++) {
@@ -523,24 +921,64 @@ for (let i = 0; i < nombreDeRoses; i++) {
   rose.className = "field-rose";
   rose.textContent = "🌹";
 
-  // Position horizontale
-  rose.style.left = Math.random() * 100 + "%";
+  rose.style.left =
+    Math.random() * 100 + "%";
 
-  // Position verticale
-  rose.style.bottom = Math.random() * 65 - 15 + "px";
+  rose.style.bottom =
+    Math.random() * 65 - 15 + "px";
 
-  // Taille aléatoire
-  rose.style.fontSize = 20 + Math.random() * 45 + "px";
+  rose.style.fontSize =
+    20 + Math.random() * 45 + "px";
 
-  // Profondeur et transparence
-  rose.style.opacity = 0.45 + Math.random() * 0.55;
+  rose.style.opacity =
+    0.45 + Math.random() * 0.55;
 
-  // Animation aléatoire
-  rose.style.animationDelay = -Math.random() * 5 + "s";
+  rose.style.animationDelay =
+    -Math.random() * 5 + "s";
 
-  rose.style.animationDuration = 3 + Math.random() * 4 + "s";
+  rose.style.animationDuration =
+    3 + Math.random() * 4 + "s";
 
   roseField.appendChild(rose);
+}
+
+/* =========================
+   GÉNÉRATION DES PÉTALES
+========================= */
+
+const petalsContainer =
+  document.getElementById("petalsContainer");
+
+const nombreDePetales =
+  window.innerWidth < 600 ? 25 : 50;
+
+for (let i = 0; i < nombreDePetales; i++) {
+
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+
+  const taille = 7 + Math.random() * 12;
+
+  petal.style.left =
+    Math.random() * 100 + "%";
+
+  petal.style.width =
+    taille + "px";
+
+  petal.style.height =
+    taille * 1.4 + "px";
+
+  petal.style.opacity =
+    0.3 + Math.random() * 0.7;
+
+  petal.style.animationDuration =
+    9 + Math.random() * 15 + "s";
+
+  petal.style.animationDelay =
+    -Math.random() * 24 + "s";
+
+  petalsContainer.appendChild(petal);
 }
 
 </script>
