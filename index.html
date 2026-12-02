@@ -2,14 +2,20 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+
 <title>Même dans les ténèbres, mon cœur te choisit</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
 <style>
+
+/* ========================================
+   PARAMETRES GENERAUX
+======================================== */
 
 * {
     margin: 0;
@@ -20,7 +26,6 @@
 :root {
     --gold: #b99a72;
     --rose: #df94aa;
-    --burgundy: #641c35;
     --dark: #09060a;
 }
 
@@ -31,9 +36,9 @@ body {
     overflow-x: hidden;
 }
 
-/* =========================
+/* ========================================
    PAGE D'ACCUEIL
-========================= */
+======================================== */
 
 .hero {
     min-height: 100vh;
@@ -69,7 +74,9 @@ body {
     z-index: -1;
 }
 
-/* BRUME */
+/* ========================================
+   BRUME ANIMEE
+======================================== */
 
 .fog-container {
     position: absolute;
@@ -85,14 +92,24 @@ body {
     height: 280px;
     left: -40%;
     bottom: -60px;
+
     background:
-        radial-gradient(ellipse at 20% 50%, #be aabe33, transparent 45%),
-        radial-gradient(ellipse at 55% 50%, rgba(180,160,180,.22), transparent 40%),
-        radial-gradient(ellipse at 85% 50%, rgba(190,170,190,.18), transparent 40%);
-    background:
-        radial-gradient(ellipse at 20% 50%, rgba(190,170,190,.20), transparent 45%),
-        radial-gradient(ellipse at 55% 50%, rgba(180,160,180,.22), transparent 40%),
-        radial-gradient(ellipse at 85% 50%, rgba(190,170,190,.18), transparent 40%);
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(190,170,190,.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 55% 50%,
+            rgba(180,160,180,.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(190,170,190,.18),
+            transparent 40%
+        );
+
     filter: blur(30px);
 }
 
@@ -113,11 +130,19 @@ body {
 }
 
 @keyframes fogMove {
-    from { transform: translateX(-15%) scale(1); }
-    to { transform: translateX(15%) scale(1.2); }
+
+    from {
+        transform: translateX(-15%) scale(1);
+    }
+
+    to {
+        transform: translateX(15%) scale(1.2);
+    }
 }
 
-/* CADRES VICTORIENS */
+/* ========================================
+   CADRES VICTORIENS
+======================================== */
 
 .victorian-frame {
     position: absolute;
@@ -165,6 +190,10 @@ body {
     transform: scale(-1);
 }
 
+/* ========================================
+   TEXTE DE LA PAGE D'ACCUEIL
+======================================== */
+
 .content {
     position: relative;
     z-index: 4;
@@ -173,10 +202,12 @@ body {
 }
 
 @keyframes reveal {
+
     from {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -201,11 +232,19 @@ body {
 }
 
 .ornament::before {
-    background: linear-gradient(to right, transparent, var(--gold));
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold)
+    );
 }
 
 .ornament::after {
-    background: linear-gradient(to left, transparent, var(--gold));
+    background: linear-gradient(
+        to left,
+        transparent,
+        var(--gold)
+    );
 }
 
 .heart-symbol {
@@ -221,7 +260,9 @@ h1 {
     letter-spacing: 2px;
     line-height: 1.3;
     color: #f3e5e8;
-    text-shadow: 0 3px 15px #000, 0 0 30px #a44765;
+    text-shadow:
+        0 3px 15px #000,
+        0 0 30px #a44765;
 }
 
 h1 span {
@@ -244,7 +285,9 @@ h1 span {
     text-shadow: 0 2px 10px #000;
 }
 
-/* BOUTONS */
+/* ========================================
+   BOUTONS VICTORIENS
+======================================== */
 
 .cta {
     position: relative;
@@ -254,7 +297,14 @@ h1 span {
     border: 1px solid var(--gold);
     outline: 1px solid #a6537066;
     outline-offset: 5px;
-    background: linear-gradient(135deg, #501b2e, #190a13, #501b2e);
+
+    background: linear-gradient(
+        135deg,
+        #501b2e,
+        #190a13,
+        #501b2e
+    );
+
     color: #f8dce5;
     font-family: 'Pirata One', Georgia, serif;
     font-size: 20px;
@@ -273,8 +323,13 @@ h1 span {
     color: var(--gold);
 }
 
-.cta::before { left: 8px; }
-.cta::after { right: 8px; }
+.cta::before {
+    left: 8px;
+}
+
+.cta::after {
+    right: 8px;
+}
 
 .cta:hover {
     background: #702b43;
@@ -286,7 +341,9 @@ h1 span {
     outline: 2px solid #f3d4a7;
 }
 
-/* PETALES */
+/* ========================================
+   PLUIE DE PETALES
+======================================== */
 
 .petals-container {
     position: absolute;
@@ -302,28 +359,35 @@ h1 span {
     width: 14px;
     height: 20px;
     border-radius: 70% 30% 65% 35%;
+
     background: radial-gradient(
         ellipse at 30% 25%,
         #cf4664,
         #8a1636 50%,
         #390818
     );
+
     animation: petalFall linear infinite;
 }
 
 @keyframes petalFall {
+
     0% {
         transform: translate3d(0,-40px,0) rotate(0deg);
     }
+
     50% {
         transform: translate3d(70px,50vh,0) rotate(180deg);
     }
+
     100% {
         transform: translate3d(-50px,120vh,0) rotate(360deg);
     }
 }
 
-/* CHAMP DE ROSES */
+/* ========================================
+   CHAMP DE ROSES
+======================================== */
 
 .rose-field {
     position: absolute;
@@ -334,7 +398,12 @@ h1 span {
     pointer-events: none;
     overflow: hidden;
     z-index: 2;
-    background: radial-gradient(ellipse at bottom, #650d2944, transparent 75%);
+
+    background: radial-gradient(
+        ellipse at bottom,
+        #650d2944,
+        transparent 75%
+    );
 }
 
 .field-rose {
@@ -346,13 +415,19 @@ h1 span {
 }
 
 @keyframes roseSway {
-    from { transform: rotate(-7deg); }
-    to { transform: rotate(7deg); }
+
+    from {
+        transform: rotate(-7deg);
+    }
+
+    to {
+        transform: rotate(7deg);
+    }
 }
 
-/* =========================
+/* ========================================
    SALON VICTORIEN
-========================= */
+======================================== */
 
 .messages {
     display: none;
@@ -365,8 +440,6 @@ h1 span {
     background: #10090d;
 }
 
-/* IMAGE DU SALON */
-
 .salon-background {
     position: fixed;
     inset: 0;
@@ -375,11 +448,12 @@ h1 span {
     pointer-events: none;
 }
 
-/* AMBIANCE SOMBRE */
+/* AMBIANCE SOMBRE ET TAMISEE */
 
 .salon-overlay {
     position: fixed;
     inset: 0;
+
     background:
         radial-gradient(
             ellipse at center,
@@ -391,75 +465,130 @@ h1 span {
             rgba(10,5,8,.35),
             rgba(10,5,8,.20)
         );
+
     z-index: -2;
     pointer-events: none;
 }
 
-/* LUMIERE VACILLANTE */
+/* ========================================
+   LUMIERE VACILLANTE DE LA CHEMINEE
+======================================== */
 
 .firelight {
     position: fixed;
     inset: 0;
+
     background: radial-gradient(
         ellipse at 70% 60%,
         rgba(255,130,40,.18),
         rgba(180,65,20,.05) 40%,
         transparent 75%
     );
+
     animation: fireFlicker 4s ease-in-out infinite;
     pointer-events: none;
     z-index: -1;
 }
 
 @keyframes fireFlicker {
-    0%, 100% { opacity: .45; }
-    15% { opacity: .85; }
-    30% { opacity: .55; }
-    45% { opacity: 1; }
-    60% { opacity: .65; }
-    75% { opacity: .90; }
-    90% { opacity: .50; }
+
+    0%, 100% {
+        opacity: .45;
+    }
+
+    15% {
+        opacity: .85;
+    }
+
+    30% {
+        opacity: .55;
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: .65;
+    }
+
+    75% {
+        opacity: .90;
+    }
+
+    90% {
+        opacity: .50;
+    }
 }
 
-/* BRAISES */
+/* ========================================
+   BRAISES LUMINEUSES - NOUVELLE VERSION
+======================================== */
 
 .embers-container {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 1;
+    z-index: 4;
 }
 
 .ember {
     position: absolute;
     bottom: -15px;
     border-radius: 50%;
-    background: #ffb46b;
+
+    background: radial-gradient(
+        circle,
+        #fff5c2 0%,
+        #ffcc66 30%,
+        #ff7518 65%,
+        #d93800 100%
+    );
+
     box-shadow:
-        0 0 6px #ff923f,
-        0 0 15px #ff5722;
+        0 0 5px #ffdd88,
+        0 0 10px #ff9933,
+        0 0 20px #ff5500,
+        0 0 30px #ff330066;
+
     animation: emberRise linear infinite;
 }
 
 @keyframes emberRise {
+
     0% {
-        transform: translate(0,0) scale(.5);
+        transform: translate(0,0) scale(.6);
         opacity: 0;
     }
-    15% {
-        opacity: .8;
+
+    10% {
+        opacity: 1;
     }
-    70% {
-        opacity: .4;
+
+    30% {
+        transform: translate(35px,-30vh) scale(1);
+        opacity: .9;
     }
+
+    60% {
+        transform: translate(-25px,-60vh) scale(.8);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
     100% {
-        transform: translate(-100px,-110vh) scale(.1);
+        transform: translate(60px,-110vh) scale(.3);
         opacity: 0;
     }
 }
 
-/* CONTENU DU SALON */
+/* ========================================
+   CONTENU DU SALON
+======================================== */
 
 .salon-content {
     position: relative;
@@ -470,6 +599,7 @@ h1 span {
 
 .salon-header {
     padding: 30px 20px;
+
     background: radial-gradient(
         ellipse at center,
         rgba(15,7,12,.78),
@@ -483,6 +613,7 @@ h1 span {
     font-size: clamp(40px, 6vw, 65px);
     letter-spacing: 2px;
     color: #f3d8ba;
+
     text-shadow:
         0 0 15px #000,
         0 0 30px #ad6938;
@@ -511,7 +642,9 @@ h1 span {
     margin: auto;
 }
 
-/* CARTES DES MESSAGES */
+/* ========================================
+   CARTES DES MESSAGES AUDIO
+======================================== */
 
 .message {
     position: relative;
@@ -532,6 +665,7 @@ h1 span {
     -webkit-backdrop-filter: blur(5px);
 
     text-align: left;
+
     box-shadow:
         0 0 30px rgba(0,0,0,.65),
         inset 0 0 30px rgba(151,76,32,.08);
@@ -541,6 +675,7 @@ h1 span {
 }
 
 .message:hover {
+
     box-shadow:
         0 0 35px rgba(193,116,54,.25),
         inset 0 0 25px rgba(193,116,54,.08);
@@ -605,6 +740,10 @@ h1 span {
     color: white;
 }
 
+/* ========================================
+   CHARGEMENT DES MESSAGES
+======================================== */
+
 .empty {
     padding: 40px 20px;
     border: 1px solid #79513b;
@@ -623,8 +762,14 @@ h1 span {
 }
 
 @keyframes heartbeat {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
 }
 
 .salon-quote {
@@ -636,7 +781,9 @@ h1 span {
     text-shadow: 0 2px 8px #000;
 }
 
-/* TRANSITION ENTRE LES PAGES */
+/* ========================================
+   TRANSITION ENTRE LES PAGES
+======================================== */
 
 .page-transition {
     position: fixed;
@@ -653,6 +800,10 @@ h1 span {
     pointer-events: auto;
 }
 
+/* ========================================
+   PIED DE PAGE
+======================================== */
+
 footer {
     position: relative;
     text-align: center;
@@ -662,7 +813,9 @@ footer {
     font-size: 17px;
 }
 
-/* VERSION TELEPHONE */
+/* ========================================
+   VERSION TELEPHONE
+======================================== */
 
 @media (max-width: 600px) {
 
@@ -748,6 +901,10 @@ footer {
     }
 }
 
+/* ========================================
+   ACCESSIBILITE - ANIMATIONS REDUITES
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
     .fog,
@@ -779,26 +936,35 @@ footer {
 
 <div class="page-transition" id="pageTransition"></div>
 
-<!-- PAGE D'ACCUEIL -->
+<!-- =====================================
+     PAGE D'ACCUEIL
+====================================== -->
 
 <section class="hero" id="home">
 
-    <div class="castle-background"></div>
-    <div class="dark-overlay"></div>
+    <div class="castle-background" aria-hidden="true"></div>
+    <div class="dark-overlay" aria-hidden="true"></div>
 
     <div class="fog-container" aria-hidden="true">
+
         <div class="fog fog-one"></div>
         <div class="fog fog-two"></div>
         <div class="fog fog-three"></div>
+
     </div>
 
-    <div class="petals-container" id="petalsContainer" aria-hidden="true"></div>
+    <div class="petals-container"
+         id="petalsContainer"
+         aria-hidden="true">
+    </div>
 
     <div class="victorian-frame" aria-hidden="true">
+
         <div class="corner top-left"></div>
         <div class="corner top-right"></div>
         <div class="corner bottom-left"></div>
         <div class="corner bottom-right"></div>
+
     </div>
 
     <div class="content">
@@ -830,25 +996,35 @@ footer {
 
     </div>
 
-    <div class="rose-field" id="roseField" aria-hidden="true"></div>
+    <div class="rose-field"
+         id="roseField"
+         aria-hidden="true">
+    </div>
 
 </section>
 
-<!-- SALON DES AMOUREUX -->
+<!-- =====================================
+     SALON DES AMOUREUX
+====================================== -->
 
 <section class="messages" id="messages">
 
-    <div class="salon-background"></div>
-    <div class="salon-overlay"></div>
-    <div class="firelight"></div>
+    <div class="salon-background" aria-hidden="true"></div>
+    <div class="salon-overlay" aria-hidden="true"></div>
+    <div class="firelight" aria-hidden="true"></div>
 
-    <div class="embers-container" id="embersContainer" aria-hidden="true"></div>
+    <div class="embers-container"
+         id="embersContainer"
+         aria-hidden="true">
+    </div>
 
     <div class="victorian-frame" aria-hidden="true">
+
         <div class="corner top-left"></div>
         <div class="corner top-right"></div>
         <div class="corner bottom-left"></div>
         <div class="corner bottom-right"></div>
+
     </div>
 
     <div class="salon-content">
@@ -870,11 +1046,17 @@ footer {
                 <span class="heart-symbol">♥</span>
             </div>
 
-            <div class="message-count" id="messageCount" aria-live="polite"></div>
+            <div class="message-count"
+                 id="messageCount"
+                 aria-live="polite">
+            </div>
 
         </div>
 
-        <div class="message-list" id="messageList" aria-live="polite"></div>
+        <div class="message-list"
+             id="messageList"
+             aria-live="polite">
+        </div>
 
         <p class="salon-quote">
             Que le monde s'éteigne autour de nous,<br>
@@ -895,14 +1077,18 @@ footer {
 
 <script>
 
-/* CONNEXION GOOGLE SHEETS */
+/* ========================================
+   CONNEXION GOOGLE SHEETS
+======================================== */
 
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQn1DLlBW0G_YSOVwAkBIaBDmtiAEc01_5IMQC8P6VIG78t1gjR7VVxkRVo5H6sb4EjfV9LBfmuYHf-/pub?gid=0&single=true&output=csv";
 
 let chargementActuel = 0;
 let transitionEnCours = false;
 
-/* CHANGEMENT DE PAGE */
+/* ========================================
+   CHANGEMENT DE PAGE
+======================================== */
 
 function changePage(action) {
 
@@ -921,14 +1107,19 @@ function changePage(action) {
     setTimeout(() => {
 
         action();
+
         window.scrollTo(0, 0);
 
         requestAnimationFrame(() => {
+
             transition.classList.remove("active");
 
             setTimeout(() => {
+
                 transitionEnCours = false;
+
             }, delai);
+
         });
 
     }, delai);
@@ -939,6 +1130,7 @@ function showMessages() {
     changePage(() => {
 
         document.getElementById("home").style.display = "none";
+
         document.getElementById("messages").style.display = "block";
 
         loadMessages();
@@ -955,16 +1147,20 @@ function goHome() {
         document.getElementById("messageList").replaceChildren();
 
         document.getElementById("messages").style.display = "none";
+
         document.getElementById("home").style.display = "flex";
 
     });
 }
 
-/* LECTURE DU FICHIER CSV */
+/* ========================================
+   LECTURE DU FICHIER CSV
+======================================== */
 
 function parseCSV(text) {
 
     const rows = [];
+
     let row = [];
     let field = "";
     let inQuotes = false;
@@ -978,10 +1174,14 @@ function parseCSV(text) {
         if (char === '"') {
 
             if (inQuotes && text[i + 1] === '"') {
+
                 field += '"';
                 i++;
+
             } else {
+
                 inQuotes = !inQuotes;
+
             }
 
         } else if (char === "," && !inQuotes) {
@@ -1000,6 +1200,7 @@ function parseCSV(text) {
 
             row.push(field);
             rows.push(row);
+
             row = [];
             field = "";
 
@@ -1011,14 +1212,18 @@ function parseCSV(text) {
     }
 
     if (field !== "" || row.length > 0) {
+
         row.push(field);
         rows.push(row);
+
     }
 
     return rows;
 }
 
-/* GOOGLE DRIVE */
+/* ========================================
+   RECUPERATION DES AUDIOS GOOGLE DRIVE
+======================================== */
 
 function getDriveId(link) {
 
@@ -1046,29 +1251,38 @@ function getDriveId(link) {
             : null;
 
     } catch {
+
         return null;
+
     }
 }
 
-/* CREATION DES CARTES AUDIO */
+/* ========================================
+   CREATION DES CARTES AUDIO
+======================================== */
 
 function createMessage(titre, date, description, audio) {
 
     const card = document.createElement("article");
+
     card.className = "message";
 
     const decoration = document.createElement("div");
+
     decoration.className = "message-decoration";
     decoration.textContent = "━━━━ ❦ ♡ ❦ ━━━━";
 
     const title = document.createElement("h3");
+
     title.textContent = titre || "Un message pour toi";
 
     const dateElement = document.createElement("span");
+
     dateElement.className = "message-date";
     dateElement.textContent = date;
 
     const descriptionElement = document.createElement("p");
+
     descriptionElement.textContent = description;
 
     card.append(
@@ -1083,20 +1297,30 @@ function createMessage(titre, date, description, audio) {
     if (driveId) {
 
         const audioContainer = document.createElement("div");
+
         audioContainer.className = "audio-container";
 
         const iframe = document.createElement("iframe");
 
         const previewUrl = new URL(
-            "https://drive.google.com/file/d/" + driveId + "/preview"
+            "https://drive.google.com/file/d/" +
+            driveId +
+            "/preview"
         );
 
         const originalUrl = new URL(audio);
 
-        const resourceKey = originalUrl.searchParams.get("resourcekey");
+        const resourceKey = originalUrl.searchParams.get(
+            "resourcekey"
+        );
 
         if (resourceKey) {
-            previewUrl.searchParams.set("resourcekey", resourceKey);
+
+            previewUrl.searchParams.set(
+                "resourcekey",
+                resourceKey
+            );
+
         }
 
         iframe.src = previewUrl.href;
@@ -1105,6 +1329,7 @@ function createMessage(titre, date, description, audio) {
         iframe.allow = "autoplay";
 
         audioContainer.appendChild(iframe);
+
         card.appendChild(audioContainer);
 
         const fallback = document.createElement("a");
@@ -1113,7 +1338,9 @@ function createMessage(titre, date, description, audio) {
         fallback.href = originalUrl.href;
         fallback.target = "_blank";
         fallback.rel = "noopener noreferrer";
-        fallback.textContent = "Écouter directement sur Google Drive ↗";
+
+        fallback.textContent =
+            "Écouter directement sur Google Drive ↗";
 
         card.appendChild(fallback);
 
@@ -1125,9 +1352,11 @@ function createMessage(titre, date, description, audio) {
             "Ce message audio est momentanément indisponible.";
 
         card.appendChild(error);
+
     }
 
     const bottom = document.createElement("div");
+
     bottom.className = "message-decoration";
     bottom.textContent = "♥";
 
@@ -1136,37 +1365,50 @@ function createMessage(titre, date, description, audio) {
     return card;
 }
 
-/* CHARGEMENT DES MESSAGES */
+/* ========================================
+   CHARGEMENT DES MESSAGES GOOGLE SHEETS
+======================================== */
 
 async function loadMessages() {
 
     const requestId = ++chargementActuel;
 
     const messageList = document.getElementById("messageList");
+
     const messageCount = document.getElementById("messageCount");
 
     messageCount.textContent = "";
 
     messageList.innerHTML = `
         <div class="empty">
+
             <span class="loading-heart">♥</span>
+
             Quelques instants...<br>
+
             Mes mots arrivent jusqu'à toi.
+
         </div>
     `;
 
     try {
 
         const response = await fetch(
+
             SHEET_URL + "&_=" + Date.now(),
+
             { cache: "no-store" }
+
         );
 
         if (!response.ok) {
+
             throw new Error("Google Sheets inaccessible");
+
         }
 
         const csv = await response.text();
+
         const rows = parseCSV(csv);
 
         const headers = (rows[0] || []).map(
@@ -1174,11 +1416,13 @@ async function loadMessages() {
         );
 
         const expected = [
+
             "titre",
             "date",
             "description",
             "audio",
             "visible"
+
         ];
 
         const indexes = expected.map(
@@ -1186,7 +1430,9 @@ async function loadMessages() {
         );
 
         if (indexes.some(index => index === -1)) {
+
             throw new Error("Colonnes Google Sheets incorrectes");
+
         }
 
         const messages = rows.slice(1).filter(row => {
@@ -1208,27 +1454,38 @@ async function loadMessages() {
         if (messages.length === 0) {
 
             messageList.innerHTML = `
+
                 <div class="empty">
+
                     🥀<br><br>
+
                     Nos premiers souvenirs audio<br>
+
                     seront bientôt réunis ici...
+
                 </div>
+
             `;
 
             return;
+
         }
 
         messageCount.textContent = messages.length === 1
+
             ? "♡ 1 message d'amour ♡"
+
             : "♡ " + messages.length + " messages d'amour ♡";
 
         messages.reverse().forEach(row => {
 
             const card = createMessage(
+
                 row[indexes[0]] || "",
                 row[indexes[1]] || "",
                 row[indexes[2]] || "",
                 row[indexes[3]] || ""
+
             );
 
             messageList.appendChild(card);
@@ -1242,21 +1499,34 @@ async function loadMessages() {
         console.error(error);
 
         messageList.innerHTML = `
+
             <div class="empty">
+
                 🥀<br><br>
+
                 Mes mots se sont momentanément perdus dans la brume...
+
                 <br><br>
+
                 <button class="cta" onclick="loadMessages()">
+
                     Réessayer
+
                 </button>
+
             </div>
+
         `;
+
     }
 }
 
-/* ORNEMENTS VICTORIENS */
+/* ========================================
+   ORNEMENTS VICTORIENS
+======================================== */
 
 const ornamentSVG = `
+
 <svg viewBox="0 0 100 100"
      xmlns="http://www.w3.org/2000/svg"
      fill="none"
@@ -1264,23 +1534,48 @@ const ornamentSVG = `
      stroke-width="1.5">
 
     <path d="M5 95 V5 H95"/>
+
     <path d="M12 75 V12 H75"/>
+
     <path d="M12 45 C45 45 45 12 75 12 C55 25 70 42 82 25"/>
+
     <path d="M12 75 C12 50 45 45 45 12 C25 32 12 25 25 18"/>
+
     <path d="M20 20 C50 5 60 35 35 35 C15 35 35 60 5 65"/>
+
     <path d="M25 25 C35 15 45 25 35 30 C25 35 20 25 25 25"/>
-    <path d="M12 55 Q35 40 28 60 Q15 70 12 55" fill="currentColor"/>
-    <path d="M55 12 Q40 35 60 28 Q70 15 55 12" fill="currentColor"/>
+
+    <path d="M12 55 Q35 40 28 60 Q15 70 12 55"
+          fill="currentColor"/>
+
+    <path d="M55 12 Q40 35 60 28 Q70 15 55 12"
+          fill="currentColor"/>
+
     <circle cx="12" cy="12" r="4" fill="currentColor"/>
 
 </svg>
+
 `;
 
 document.querySelectorAll(".corner").forEach(corner => {
+
     corner.innerHTML = ornamentSVG;
+
 });
 
-/* ROSES DE LA PAGE D'ACCUEIL */
+/* ========================================
+   PARAMETRES DES ANIMATIONS
+======================================== */
+
+const estMobile = window.innerWidth < 600;
+
+const animationsReduites = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* ========================================
+   ROSES DE LA PAGE D'ACCUEIL
+======================================== */
 
 const roseField = document.getElementById("roseField");
 
@@ -1291,61 +1586,103 @@ for (let i = 0; i < nombreDeRoses; i++) {
     const rose = document.createElement("span");
 
     rose.className = "field-rose";
+
     rose.textContent = "🌹";
 
     rose.style.left = Math.random() * 100 + "%";
+
     rose.style.bottom = Math.random() * 65 - 15 + "px";
+
     rose.style.fontSize = 20 + Math.random() * 45 + "px";
+
     rose.style.opacity = .45 + Math.random() * .55;
+
     rose.style.animationDelay = -Math.random() * 5 + "s";
+
     rose.style.animationDuration = 3 + Math.random() * 4 + "s";
 
     roseField.appendChild(rose);
+
 }
 
-/* PLUIE DE PETALES */
+/* ========================================
+   PLUIE DE PETALES
+======================================== */
 
-const petalsContainer = document.getElementById("petalsContainer");
+if (!animationsReduites) {
 
-const nombreDePetales = window.innerWidth < 600 ? 25 : 50;
+    const petalsContainer = document.getElementById(
+        "petalsContainer"
+    );
 
-for (let i = 0; i < nombreDePetales; i++) {
+    const nombreDePetales = estMobile ? 25 : 50;
 
-    const petal = document.createElement("div");
-    petal.className = "petal";
+    for (let i = 0; i < nombreDePetales; i++) {
 
-    const taille = 7 + Math.random() * 12;
+        const petal = document.createElement("div");
 
-    petal.style.left = Math.random() * 100 + "%";
-    petal.style.width = taille + "px";
-    petal.style.height = taille * 1.4 + "px";
-    petal.style.opacity = .3 + Math.random() * .7;
-    petal.style.animationDuration = 9 + Math.random() * 15 + "s";
-    petal.style.animationDelay = -Math.random() * 24 + "s";
+        petal.className = "petal";
 
-    petalsContainer.appendChild(petal);
+        const taille = 7 + Math.random() * 12;
+
+        petal.style.left = Math.random() * 100 + "%";
+
+        petal.style.width = taille + "px";
+
+        petal.style.height = taille * 1.4 + "px";
+
+        petal.style.opacity = .3 + Math.random() * .7;
+
+        petal.style.animationDuration = 9 + Math.random() * 15 + "s";
+
+        petal.style.animationDelay = -Math.random() * 24 + "s";
+
+        petalsContainer.appendChild(petal);
+
+    }
 }
 
-/* BRAISES DU SALON */
+/* ========================================
+   BRAISES DU SALON - NOUVELLE VERSION
+======================================== */
 
-const embersContainer = document.getElementById("embersContainer");
+if (!animationsReduites) {
 
-const nombreDeBraises = window.innerWidth < 600 ? 18 : 35;
+    const embersContainer = document.getElementById(
+        "embersContainer"
+    );
 
-for (let i = 0; i < nombreDeBraises; i++) {
+    /* NOMBRE DE BRAISES */
 
-    const ember = document.createElement("div");
-    ember.className = "ember";
+    const nombreDeBraises = estMobile ? 35 : 65;
 
-    const taille = 1 + Math.random() * 3;
+    for (let i = 0; i < nombreDeBraises; i++) {
 
-    ember.style.left = Math.random() * 100 + "%";
-    ember.style.width = taille + "px";
-    ember.style.height = taille + "px";
-    ember.style.animationDuration = 8 + Math.random() * 16 + "s";
-    ember.style.animationDelay = -Math.random() * 20 + "s";
+        const ember = document.createElement("div");
 
-    embersContainer.appendChild(ember);
+        ember.className = "ember";
+
+        /* TAILLE DES BRAISES : 2 A 7 PIXELS */
+
+        const taille = 2 + Math.random() * 5;
+
+        ember.style.left = Math.random() * 100 + "%";
+
+        ember.style.width = taille + "px";
+
+        ember.style.height = taille + "px";
+
+        /* VITESSE DE DEPLACEMENT */
+
+        ember.style.animationDuration =
+            7 + Math.random() * 12 + "s";
+
+        ember.style.animationDelay =
+            -Math.random() * 20 + "s";
+
+        embersContainer.appendChild(ember);
+
+    }
 }
 
 </script>
