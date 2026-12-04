@@ -1182,6 +1182,44 @@ to{
  }
 
 
+
+/* ========================================
+   L'ENCRE DE MON AME
+======================================== */
+.library {display:none;position:relative;isolation:isolate;min-height:100svh;padding:65px 30px;text-align:center;overflow:hidden;background:#100910}
+.library-background,.library-overlay,.library-candlelight,.library-particles {position:fixed;inset:0;pointer-events:none}
+.library-background {background:url("bibliotheque.jpg") center/cover no-repeat;z-index:-3}
+.library-overlay {background:#0a050c73;z-index:-2}
+.library-content {position:relative;max-width:1100px;margin:auto;z-index:3}
+.library h2 {font:400 clamp(40px,6vw,75px) 'Pirata One',Georgia,serif;color:#f3d8ba;text-shadow:0 0 15px #000,0 0 35px #a44765}
+.library-intro {max-width:750px;margin:25px auto;font-size:25px;font-style:italic;line-height:1.6;color:#f3dfcf;text-shadow:0 2px 8px #000}
+#libraryStatus {font-size:23px;color:#e3bd8b;text-shadow:0 2px 8px #000}
+.poem-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:40px;max-width:1000px;margin:60px auto}
+.poem-envelope {position:relative;min-height:210px;width:100%;max-width:360px;justify-self:center;padding:40px 20px 85px;overflow:hidden;background:radial-gradient(ellipse,#f4dfb8,#c5a174);border:2px solid #94704a;border-radius:5px;color:#42221e;font-family:'Cormorant Garamond',Georgia,serif;cursor:pointer;box-shadow:0 10px 30px #000a,inset 0 0 30px #79512d55;transition:transform .4s,box-shadow .4s}
+.poem-envelope:hover {transform:translateY(-8px) rotate(-1deg);box-shadow:0 15px 35px #000,0 0 25px #d5ad7255}
+.poem-envelope:focus-visible {outline:2px solid #f3d4a7;outline-offset:4px}
+.poem-envelope::before {content:"";position:absolute;inset:8px;border:1px solid #79512d;pointer-events:none}
+.poem-envelope::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:85px;background:linear-gradient(145deg,#d3b58c,#a9865d);clip-path:polygon(0 0,50% 75%,100% 0,100% 100%,0 100%);pointer-events:none}
+.poem-envelope-title {display:block;position:relative;font:400 30px 'Pirata One',Georgia,serif;overflow-wrap:anywhere;z-index:2}
+.poem-envelope-date {display:block;margin-top:10px;font-size:19px;font-style:italic}
+.poem-seal {position:absolute;left:50%;bottom:25px;transform:translateX(-50%);width:58px;height:58px;display:grid;place-items:center;border-radius:45% 50% 43% 48%;background:radial-gradient(circle at 35% 25%,#b54b55,#791c2b,#390a15);border:3px solid #621421;color:#e6ac9c;font-size:30px;box-shadow:0 5px 10px #0008,inset 0 0 7px #31050c;z-index:4}
+.poem-envelope.read .poem-seal {opacity:.65}
+.poem-envelope.opening .poem-seal {animation:breakPoemSeal .65s forwards}
+@keyframes breakPoemSeal {40%{transform:translateX(-50%) scale(1.2)}100%{transform:translateX(-50%) scale(.2) rotate(35deg);opacity:0}}
+.poem-new {position:absolute;top:12px;right:12px;font-size:14px;color:#f9e1b7;background:#702333;padding:4px 9px;border-radius:3px;z-index:3}
+#poemModal {width:min(94vw,950px);max-height:92dvh;margin:auto;padding:30px;background:linear-gradient(145deg,#291725,#100910,#241320)}
+#poemModal h3 {font:400 38px 'Pirata One',Georgia,serif;color:#f3d8ba;margin:20px 0}
+#poemModal img {max-width:100%;max-height:none;height:auto;margin:20px auto;box-shadow:0 0 30px #a6537044}
+#poemModal iframe.poem-audio {height:140px;margin-top:20px}
+#poemModal a {display:block;margin:20px auto;color:#e8c38e;font-size:20px}
+.library-candlelight {background:radial-gradient(ellipse at 15% 65%,#ff9a3825,transparent 45%),radial-gradient(ellipse at 85% 40%,#ffc76a18,transparent 40%);animation:libraryFlicker 4s infinite alternate;z-index:1}
+@keyframes libraryFlicker {0%,100%{opacity:.4}25%{opacity:.8}50%{opacity:.55}75%{opacity:1}}
+.library-particles {overflow:hidden;z-index:2}
+.library-dust {position:absolute;bottom:-10px;border-radius:50%;background:#ffdb91;box-shadow:0 0 10px #ffc76a;animation:libraryDust linear infinite}
+@keyframes libraryDust {0%{transform:translate(0,0);opacity:0}20%{opacity:.8}80%{opacity:.6}100%{transform:translate(80px,-110vh);opacity:0}}
+@media(max-width:600px){.library{padding:45px 20px}.library-intro{font-size:21px}.poem-grid{gap:25px;margin:35px auto}#poemModal{padding:20px 10px}#poemModal h3{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.library *,#poemModal{animation:none!important;transition:none!important}.library-particles{display:none}}
+
 </style>
 </head>
 
@@ -1250,6 +1288,11 @@ to{
         <button class="cta" onclick="showAdvent()">
             ❄ Décembre à tes côtés ❄
         </button>
+
+        <button class="cta" onclick="showLibrary()">
+            ❦ L'Encre de mon âme ❦
+        </button>
+
 
     </div>
 
@@ -1380,6 +1423,40 @@ to{
 </p>
 <button class="cta" onclick="giftDialog.close()">Refermer</button>
 </dialog>
+
+<!-- L'ENCRE DE MON AME -->
+<section class="library" id="library">
+    <div class="library-background" aria-hidden="true"></div>
+    <div class="library-overlay" aria-hidden="true"></div>
+    <div class="library-candlelight" aria-hidden="true"></div>
+    <div class="library-particles" id="libraryParticles" aria-hidden="true"></div>
+    <div class="victorian-frame" aria-hidden="true">
+        <div class="corner top-left"></div><div class="corner top-right"></div>
+        <div class="corner bottom-left"></div><div class="corner bottom-right"></div>
+    </div>
+    <div class="library-content">
+        <div class="ornament">❦ ♡ ❦</div>
+        <h2>L'Encre de mon âme</h2>
+        <p class="subtitle">Des mots que le temps ne pourra effacer.</p>
+        <div class="ornament"><span class="heart-symbol">♥</span></div>
+        <p class="library-intro">Lorsque ma voix ne suffit plus à exprimer ce que je ressens, ma plume prend le relais.<br><br>Chaque mot, chaque vers, chaque silence entre ces lignes porte une part de mon âme qui t'appartient.</p>
+        <div id="libraryStatus" aria-live="polite"></div>
+        <div class="poem-grid" id="poemGrid"></div>
+        <p class="library-intro">« Si mes mots devaient traverser l'éternité, qu'ils ne trouvent jamais d'autre destination que ton cœur. »</p>
+        <button class="cta" onclick="closeLibrary()">Retour à l'accueil</button>
+    </div>
+</section>
+<dialog id="poemModal" aria-labelledby="poemModalTitle">
+    <button class="close" onclick="poemModal.close()" aria-label="Fermer">×</button>
+    <div class="ornament">❦ ♡ ❦</div>
+    <div id="poemModalDate" class="message-date"></div>
+    <h3 id="poemModalTitle"></h3>
+    <div id="poemModalImage"></div>
+    <div id="poemModalAudio"></div>
+    <div class="ornament"><span class="heart-symbol">♥</span></div>
+    <button class="cta" onclick="poemModal.close()">Refermer la lettre</button>
+</dialog>
+
 <footer>
     Fait avec amour, rien que pour toi. ♥
 </footer>
@@ -2035,6 +2112,126 @@ if (!animationsReduites) {
         const spark = node('span','','spark');
         Object.assign(spark.style,{left:Math.random()*100+'%',top:Math.random()*100+'%',width:'3px',height:'3px',animationDelay:-Math.random()*2+'s'});
         $('snow').append(spark);
+    }
+}
+
+
+/* ========================================
+   BIBLIOTHEQUE - GOOGLE SHEETS
+======================================== */
+const LIBRARY_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSMYYafhprAcsx9edtZ9hXBu3JYvYJPH924YWf9Eonyh1cGCxDuT4fkscPQI6NwO02_NxeZ7ZUi3zvq/pub?gid=0&single=true&output=csv";
+const LIBRARY_STORAGE_KEY = "notre-petit-univers-poemes";
+const poemModal = $("poemModal");
+let libraryRequest = 0;
+let poemOpeningTimer;
+let poemsRead = new Set();
+try {
+    const saved = JSON.parse(localStorage.getItem(LIBRARY_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) poemsRead = new Set(saved);
+} catch {}
+function showLibrary() {
+    changePage(() => {
+        $("home").style.display = "none";
+        $("library").style.display = "block";
+        loadPoems();
+    });
+}
+function closeLibrary() {
+    changePage(() => {
+        libraryRequest++;
+        clearTimeout(poemOpeningTimer);
+        if (poemModal.open) poemModal.close();
+        $("poemGrid").replaceChildren();
+        $("library").style.display = "none";
+        $("home").style.display = "flex";
+    });
+}
+async function loadPoems() {
+    const request = ++libraryRequest;
+    const grid = $("poemGrid");
+    grid.replaceChildren();
+    $("libraryStatus").textContent = "Les lettres de mon âme se dévoilent...";
+    try {
+        const rows = await sheet(LIBRARY_SHEET_URL,["titre","date","image","audio","visible"]);
+        if (request !== libraryRequest) return;
+        const poems = rows.filter(p => p.titre && p.image && p.visible.toUpperCase() === "OUI").reverse();
+        $("libraryStatus").textContent = poems.length === 0 ? "Ma plume prépare encore quelques mots pour toi..." : poems.length === 1 ? "Une lettre t'attend..." : poems.length + " lettres t'attendent...";
+        poems.forEach(p => grid.append(createPoemEnvelope(p)));
+    } catch (error) {
+        if (request !== libraryRequest) return;
+        console.error(error);
+        status($("libraryStatus"),"Mes lettres se sont égarées dans les ténèbres...",loadPoems);
+    }
+}
+function getPoemKey(p) {
+    return JSON.stringify([p.titre,p.date,getDriveId(p.image)||p.image]);
+}
+function createPoemEnvelope(p) {
+    const key = getPoemKey(p);
+    const envelope = node("button","","poem-envelope");
+    envelope.type = "button";
+    const seal = node("span","♥","poem-seal");
+    seal.setAttribute("aria-hidden","true");
+    envelope.append(node("span",p.titre,"poem-envelope-title"),node("span",p.date,"poem-envelope-date"),seal);
+    if (poemsRead.has(key)) envelope.classList.add("read");
+    else envelope.append(node("span","Nouvelle lettre","poem-new"));
+    envelope.onclick = () => {
+        if (envelope.classList.contains("opening")) return;
+        clearTimeout(poemOpeningTimer);
+        document.querySelectorAll(".poem-envelope.opening").forEach(e => e.classList.remove("opening"));
+        envelope.classList.add("opening");
+        poemOpeningTimer = setTimeout(() => {
+            envelope.classList.remove("opening");
+            if ($("library").style.display !== "block") return;
+            openPoem(p);
+            envelope.classList.add("read");
+            envelope.querySelector(".poem-new")?.remove();
+        },animationsReduites ? 0 : 650);
+    };
+    return envelope;
+}
+function openPoem(p) {
+    $("poemModalTitle").textContent = p.titre;
+    $("poemModalDate").textContent = p.date;
+    const media = $("poemModalImage"), audio = $("poemModalAudio");
+    media.replaceChildren(); audio.replaceChildren();
+    const d = drive(p.image);
+    if (d) {
+        const img = node("img");
+        img.alt = "Poème : " + p.titre;
+        img.onerror = () => img.replaceWith(preview(d.preview,p.titre));
+        const thumbnail = new URL(d.thumb);
+        thumbnail.searchParams.set("sz","w2000");
+        img.src = thumbnail.href;
+        media.append(img,link(d.original,"❦ Lire le poème en grand ❦"));
+    } else media.append(node("p","Cette lettre est momentanément indisponible."));
+    const a = drive(p.audio);
+    if (a) {
+        const player = preview(a.preview,"Lecture audio : " + p.titre);
+        player.className = "poem-audio";
+        player.allow = "autoplay";
+        audio.append(node("p","♥ Écoute ces mots avec ma voix ♥"),player,link(a.original,"Ouvrir l'enregistrement"));
+    }
+    if (!poemModal.open) poemModal.showModal();
+    poemModal.scrollTop = 0;
+    poemsRead.add(getPoemKey(p));
+    try {localStorage.setItem(LIBRARY_STORAGE_KEY,JSON.stringify([...poemsRead]));} catch {}
+}
+poemModal.addEventListener("close",() => {
+    $("poemModalImage").replaceChildren();
+    $("poemModalAudio").replaceChildren();
+});
+poemModal.addEventListener("click",e => {
+    if (e.target !== poemModal) return;
+    const r = poemModal.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) poemModal.close();
+});
+if (!animationsReduites) {
+    for (let i=0;i<(estMobile?25:55);i++) {
+        const dust = node("span","","library-dust");
+        const size = 1+Math.random()*4;
+        Object.assign(dust.style,{width:size+"px",height:size+"px",left:Math.random()*100+"%",animationDuration:10+Math.random()*20+"s",animationDelay:-Math.random()*30+"s"});
+        $("libraryParticles").append(dust);
     }
 }
 
