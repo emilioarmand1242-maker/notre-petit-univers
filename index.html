@@ -1220,6 +1220,19 @@ to{
 @media(max-width:600px){.library{padding:45px 20px}.library-intro{font-size:21px}.poem-grid{gap:25px;margin:35px auto}#poemModal{padding:20px 10px}#poemModal h3{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.library *,#poemModal{animation:none!important;transition:none!important}.library-particles{display:none}}
 
+
+/* CLASSEMENT DES MESSAGES AUDIO */
+.message-filters {max-width:700px;margin:0 auto 30px;}
+.message-tabs {display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.message-tabs .cta {margin:0;padding:16px 24px;}
+.message-tabs .cta[aria-pressed="true"] {background:#702b43;box-shadow:0 0 20px #a4476577;}
+.message-month {display:block;margin:25px auto 8px;color:#e3bd8b;font-size:20px;}
+#messageMonth {width:100%;max-width:340px;padding:12px;background:#21101b;color:#f0dce2;border:1px solid var(--gold);font:20px 'Pirata One',Georgia,serif;}
+.message .audio-open {margin:0 0 15px;}
+.message .audio-open[hidden], .message .audio-container[hidden] {display:none;}
+.message-filters[hidden] {display:none;}
+@media(max-width:600px){.message-tabs{gap:12px}.message-tabs .cta{font-size:16px;padding:14px 20px}}
+
 </style>
 </head>
 
@@ -1351,6 +1364,15 @@ to{
                  aria-live="polite">
             </div>
 
+        </div>
+
+        <div class="message-filters" id="messageFilters" hidden>
+            <div class="message-tabs" role="group" aria-label="Classement des messages">
+                <button type="button" class="cta" id="newMessages" aria-pressed="true" onclick="selectMessageCategory('new')">Nouveaux messages</button>
+                <button type="button" class="cta" id="readMessages" aria-pressed="false" onclick="selectMessageCategory('read')">Déjà consultés</button>
+            </div>
+            <label class="message-month" for="messageMonth">Retrouver un message par date</label>
+            <select id="messageMonth" onchange="renderMessages()"></select>
         </div>
 
         <div class="message-list"
@@ -1650,7 +1672,70 @@ function getDriveId(link) {
    CREATION DES CARTES AUDIO
 ======================================== */
 
-function createMessage(titre, date, description, audio) {
+
+/* HISTORIQUE ET CLASSEMENT DES MESSAGES */
+const MESSAGE_STORAGE_KEY = "notre-petit-univers-audios";
+let consultedMessages = new Set();
+try {
+    const saved = JSON.parse(localStorage.getItem(MESSAGE_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) consultedMessages = new Set(saved);
+} catch {}
+let audioMessages = [];
+let messageCategory = "new";
+function messageKey(m) {
+    return getDriveId(m.audio) || JSON.stringify([m.titre,m.date,m.audio]);
+}
+function messageMonth(date) {
+    const d = date.trim();
+    let m = d.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/);
+    if (m && +m[2]>=1 && +m[2]<=12) return m[3]+"-"+m[2].padStart(2,"0");
+    m = d.match(/^(\d{4})-(\d{1,2})-\d{1,2}$/);
+    if (m && +m[2]>=1 && +m[2]<=12) return m[1]+"-"+m[2].padStart(2,"0");
+    return "unknown";
+}
+function updateMessageCounts() {
+    const n = audioMessages.filter(m=>!consultedMessages.has(messageKey(m))).length;
+    document.getElementById("newMessages").textContent = "Nouveaux messages ("+n+")";
+    document.getElementById("readMessages").textContent = "Déjà consultés ("+(audioMessages.length-n)+")";
+}
+function markMessageConsulted(key) {
+    consultedMessages.add(key);
+    try {localStorage.setItem(MESSAGE_STORAGE_KEY,JSON.stringify([...consultedMessages]));} catch {}
+    updateMessageCounts();
+}
+function selectMessageCategory(category) {
+    messageCategory = category;
+    document.getElementById("newMessages").setAttribute("aria-pressed",String(category==="new"));
+    document.getElementById("readMessages").setAttribute("aria-pressed",String(category==="read"));
+    const select = document.getElementById("messageMonth");
+    select.replaceChildren(new Option("Tous les mois","all"));
+    const months = [...new Set(audioMessages.filter(m=>consultedMessages.has(messageKey(m))===(category==="read")).map(m=>messageMonth(m.date)))].sort((a,b)=>a==="unknown"?1:b==="unknown"?-1:b.localeCompare(a));
+    for (const month of months) {
+        let label = "Date non renseignée ou non reconnue";
+        if (month!=="unknown") {
+            label = new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(month+"-01T00:00:00Z"));
+            label = label.charAt(0).toUpperCase()+label.slice(1);
+        }
+        select.add(new Option(label,month));
+    }
+    renderMessages();
+}
+function renderMessages() {
+    const list = document.getElementById("messageList");
+    const month = document.getElementById("messageMonth").value;
+    list.replaceChildren();
+    const filtered = audioMessages.filter(m=>consultedMessages.has(messageKey(m))===(messageCategory==="read") && (month==="all" || messageMonth(m.date)===month));
+    if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = messageCategory==="new" ? "Aucun nouveau message pour le moment, mon amour." : "Aucun message déjà consulté pour cette période.";
+        list.append(empty);
+    }
+    filtered.forEach(m=>list.append(createMessage(m.titre,m.date,m.description,m.audio,messageKey(m))));
+    updateMessageCounts();
+}
+
+function createMessage(titre, date, description, audio, key) {
 
     const card = document.createElement("article");
 
@@ -1712,14 +1797,24 @@ function createMessage(titre, date, description, audio) {
 
         }
 
-        iframe.src = previewUrl.href;
+        // Le lecteur ne sera chargé qu’au clic. 
         iframe.title = "Message audio : " + titre;
         iframe.loading = "lazy";
         iframe.allow = "autoplay";
 
-        audioContainer.appendChild(iframe);
-
-        card.appendChild(audioContainer);
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.className = "cta audio-open";
+        openButton.textContent = consultedMessages.has(key) ? "Réécouter le message" : "Écouter le message";
+        openButton.onclick = () => {
+            iframe.src = previewUrl.href;
+            audioContainer.appendChild(iframe);
+            audioContainer.hidden = false;
+            openButton.hidden = true;
+            markMessageConsulted(key);
+        };
+        audioContainer.hidden = true;
+        card.append(openButton,audioContainer);
 
         const fallback = document.createElement("a");
 
@@ -1731,6 +1826,7 @@ function createMessage(titre, date, description, audio) {
         fallback.textContent =
             "Écouter directement sur Google Drive ↗";
 
+        fallback.addEventListener("click",()=>markMessageConsulted(key));
         card.appendChild(fallback);
 
     } else {
@@ -1767,6 +1863,8 @@ async function loadMessages() {
     const messageCount = document.getElementById("messageCount");
 
     messageCount.textContent = "";
+    document.getElementById("messageFilters").hidden = true;
+    audioMessages = [];
 
     messageList.innerHTML = `
         <div class="empty">
@@ -1866,20 +1964,14 @@ async function loadMessages() {
 
             : "♡ " + messages.length + " messages d'amour ♡";
 
-        messages.reverse().forEach(row => {
-
-            const card = createMessage(
-
-                row[indexes[0]] || "",
-                row[indexes[1]] || "",
-                row[indexes[2]] || "",
-                row[indexes[3]] || ""
-
-            );
-
-            messageList.appendChild(card);
-
-        });
+        audioMessages = messages.reverse().map(row => ({
+            titre: row[indexes[0]] || "",
+            date: row[indexes[1]] || "",
+            description: row[indexes[2]] || "",
+            audio: row[indexes[3]] || ""
+        }));
+        document.getElementById("messageFilters").hidden = false;
+        selectMessageCategory("new");
 
     } catch (error) {
 
