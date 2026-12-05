@@ -1233,6 +1233,20 @@ to{
 .message-filters[hidden] {display:none;}
 @media(max-width:600px){.message-tabs{gap:12px}.message-tabs .cta{font-size:16px;padding:14px 20px}}
 
+
+/* L'ECHO DE NOS COEURS */
+.echo {margin-top:24px;padding-top:20px;border-top:1px solid #b99a7266;text-align:left;}
+.echo button {cursor:pointer;color:#f0dce2;background:#702b43;border:1px solid var(--gold);padding:10px 15px;font:inherit;border-radius:5px;}
+.echo button:disabled {opacity:.5;cursor:wait;}
+.echo input,.echo textarea {display:block;width:100%;margin:10px 0;padding:12px;background:#140b12;color:#f0dce2;border:1px solid var(--gold);font:18px Georgia,serif;border-radius:5px;}
+.echo textarea {resize:vertical;min-height:90px;}
+.echo .echo-entry {background:#160d16dd;border:1px solid #b99a7255;padding:14px;margin:12px 0;border-radius:6px;overflow-wrap:anywhere;}
+.echo .echo-entry p {white-space:pre-wrap;font:17px/1.5 Georgia,serif;margin:8px 0;}
+.echo small {color:#e3bd8b;display:block;}
+.echo .echo-actions {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.echo [hidden] {display:none!important;}
+.echo .echo-status {font:16px/1.4 Georgia,serif;color:#e3bd8b;}
+
 </style>
 </head>
 
@@ -1845,6 +1859,8 @@ function createMessage(titre, date, description, audio, key) {
     bottom.className = "message-decoration";
     bottom.textContent = "♥";
 
+    if (driveId) card.appendChild(createEcho(driveId));
+
     card.appendChild(bottom);
 
     return card;
@@ -2325,6 +2341,129 @@ if (!animationsReduites) {
         Object.assign(dust.style,{width:size+"px",height:size+"px",left:Math.random()*100+"%",animationDuration:10+Math.random()*20+"s",animationDelay:-Math.random()*30+"s"});
         $("libraryParticles").append(dust);
     }
+}
+
+
+/* ========================================
+   L'ECHO DE NOS COEURS
+======================================== */
+const ECHO_URL = "https://script.google.com/macros/s/AKfycbyAgxrQhc5ku6MIHx6kQ3M6eA-AMYAZwgZKDc2Ri7C0q0vlhAtDGB38HHWG9_7uxx1MbQ/exec";
+let echoCode = "";
+let echoAuthor = "";
+let echoGeneration = 0;
+async function echoRequest(action, message, extra = {}, code = echoCode) {
+    const response = await fetch(ECHO_URL, {
+        method: "POST", credentials: "omit", redirect: "follow",
+        headers: {"Content-Type": "text/plain;charset=UTF-8"},
+        body: JSON.stringify({action, message, ...extra, code})
+    });
+    if (!response.ok) throw new Error("Service indisponible.");
+    const result = await response.json();
+    if (!result.success) throw new Error(result.erreur || "Action impossible.");
+    return result;
+}
+function echoElement(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    if (tag === "button") el.type = "button";
+    return el;
+}
+function createEcho(message) {
+    const root = echoElement("section", "", "echo");
+    const toggle = echoElement("button", "❦ L’écho de nos cœurs ❦");
+    toggle.setAttribute("aria-expanded", "false");
+    const panel = echoElement("div"); panel.hidden = true;
+    root.append(toggle,panel);
+    let version = 0;
+    toggle.onclick = () => {
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) show(); else {version++; panel.replaceChildren();}
+    };
+    function show() {
+        const current = ++version;
+        const generation = echoGeneration;
+        panel.replaceChildren();
+        const status = echoElement("div", "", "echo-status");
+        status.setAttribute("role", "status");
+        const valid = () => current === version && generation === echoGeneration && root.isConnected;
+        if (!echoCode) {
+            const label = echoElement("label", "Un secret que seules nos deux âmes partagent.");
+            const input = echoElement("input"); input.type = "password"; input.autocomplete = "off"; input.placeholder = "Ton code secret"; input.required = true;
+            label.append(input);
+            const form = echoElement("form");
+            const login = echoElement("button", "Ouvrir nos confidences"); login.type = "submit";
+            form.append(label,login,status); panel.append(form);
+            form.onsubmit = async event => {
+                event.preventDefault(); login.disabled = true; status.textContent = "Connexion…";
+                const code = input.value;
+                try {
+                    const data = await echoRequest("connexion", "", {}, code);
+                    if (!valid()) return;
+                    echoCode = code; echoAuthor = data.auteur; echoGeneration++;
+                    document.querySelectorAll(".echo").forEach(el => {if(el !== root) el.echoReset?.();});
+                    show();
+                } catch (error) {if(valid()) status.textContent = "Connexion impossible : " + error.message;}
+                finally {login.disabled = false;}
+            };
+            return;
+        }
+        const identity = echoElement("small", "Connecté : " + echoAuthor);
+        const actions = echoElement("div", "", "echo-actions");
+        const refresh = echoElement("button", "Actualiser");
+        const logout = echoElement("button", "Se déconnecter");
+        actions.append(refresh,logout);
+        const list = echoElement("div");
+        const replyLabel = echoElement("small"); replyLabel.hidden = true;
+        const cancel = echoElement("button", "Annuler la réponse"); cancel.hidden = true;
+        const form = echoElement("form");
+        const input = echoElement("textarea"); input.maxLength = 3000; input.required = true; input.placeholder = "Confie-moi quelques mots…"; input.setAttribute("aria-label", "Commentaire");
+        const send = echoElement("button", "♥ Déposer mes mots"); send.type = "submit";
+        form.append(replyLabel,cancel,input,send);
+        panel.append(identity,actions,status,list,form);
+        let parent = ""; let loading = false;
+        cancel.onclick = () => {parent = ""; replyLabel.hidden = true; cancel.hidden = true;};
+        logout.onclick = () => {echoCode = ""; echoAuthor = ""; echoGeneration++; document.querySelectorAll(".echo").forEach(el => el.echoReset?.());};
+        async function load() {
+            if (loading) return;
+            loading = true; refresh.disabled = true; status.textContent = "Chargement des confidences…";
+            try {
+                const data = await echoRequest("lire", message);
+                if (!valid()) return;
+                list.replaceChildren();
+                const comments = data.commentaires || [];
+                const byId = new Map(comments.map(c => [c.id,c]));
+                status.textContent = comments.length ? comments.length + " commentaire(s)" : "Quelques mots de toi suffisent à illuminer mon âme…";
+                for (const c of comments) {
+                    const entry = echoElement("article", "", "echo-entry");
+                    const date = new Date(c.date);
+                    entry.append(echoElement("small", (c.auteur === echoAuthor ? "Toi" : c.auteur) + " · " + (isNaN(date) ? c.date : date.toLocaleString("fr-CH",{timeZone:"Europe/Zurich"}))));
+                    if (c.parent && byId.has(c.parent)) entry.append(echoElement("small", "En réponse à : " + byId.get(c.parent).commentaire.slice(0,100)));
+                    entry.append(echoElement("p", c.commentaire));
+                    const reply = echoElement("button", "Répondre");
+                    reply.onclick = () => {parent = c.id; replyLabel.textContent = "En réponse à : " + c.commentaire.slice(0,100); replyLabel.hidden = false; cancel.hidden = false; input.focus();};
+                    entry.append(reply); list.append(entry);
+                }
+            } catch(error) {if(valid()) status.textContent = "Impossible de charger : " + error.message;}
+            finally {loading = false; refresh.disabled = false;}
+        }
+        refresh.onclick = load;
+        form.onsubmit = async event => {
+            event.preventDefault(); if(send.disabled || loading || !input.value.trim()) return;
+            send.disabled = true; input.disabled = true; refresh.disabled = true;
+            status.textContent = "Envoi…";
+            try {
+                await echoRequest("ajouter",message,{commentaire:input.value.trim(),parent});
+                if (!valid()) return;
+                input.value = ""; cancel.click(); await load();
+            } catch(error) {if(valid()) status.textContent = "Envoi non confirmé : " + error.message + " Vérifie avec Actualiser avant de réessayer.";}
+            finally {send.disabled = false; input.disabled = false; refresh.disabled = false;}
+        };
+        load();
+    }
+    root.echoReset = () => {version++; panel.replaceChildren(); if(!panel.hidden) show();};
+    return root;
 }
 
 </script>
